@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scale of the Soul Currency Intake | Justice Dynamics</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 1rem; background: #0a0a0a; color: #eee; }
+    h1 { color: #d4af37; }
+    form { display: grid; gap: 1rem; }
+    select, input, textarea, button { padding: 0.5rem; font-size: 1rem; }
+    button { background: #d4af37; color: #000; border: none; cursor: pointer; }
+    .result { margin-top: 1rem; padding: 1rem; border: 1px solid #d4af37; }
+  </style>
+</head>
+<body>
+  <h1>Scale of the Soul</h1>
+  <p>Global Currency Intake Portal | Justice Dynamics / Fournier Legacy</p>
+  <p>Balance every form of value. Truth without illusion. Connects to justicedynamics.ca Shopify and justdynamics domains.</p>
+  <form id="intake">
+    <label>Amount <input type="number" id="amount" step="any" required min="0.01"></label>
+    <label>Currency / Rail
+      <select id="currency" required>
+        <optgroup label="Fiat">
+          <option value="CAD">CAD (Canadian Dollar)</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="AUD">AUD</option>
+          <option value="JPY">JPY</option>
+          <option value="CHF">CHF</option>
+          <option value="CNY">CNY</option>
+          <option value="INR">INR</option>
+          <option value="BRL">BRL</option>
+        </optgroup>
+        <optgroup label="Crypto Rails">
+          <option value="BTC">BTC (Bitcoin)</option>
+          <option value="ETH">ETH (Ethereum)</option>
+          <option value="USDT">USDT (Tether - multi-network)</option>
+          <option value="USDC">USDC (USD Coin)</option>
+          <option value="SOL">SOL</option>
+          <option value="XRP">XRP</option>
+          <option value="ADA">ADA</option>
+          <option value="DOT">DOT</option>
+          <option value="MATIC">MATIC / POL</option>
+          <option value="AVAX">AVAX</option>
+        </optgroup>
+      </select>
+    </label>
+    <label>Name <input type="text" id="name" required></label>
+    <label>Email <input type="email" id="email" required></label>
+    <label>Note / Purpose <textarea id="note"></textarea></label>
+    <button type="submit">Generate Intake Instructions</button>
+  </form>
+  <div id="result" class="result" style="display:none;"></div>
+  <script>
+    document.getElementById('intake').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const amount = document.getElementById('amount').value;
+      const currency = document.getElementById('currency').value;
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const note = document.getElementById('note').value;
+      let instructions = `<h2>Intake Prepared</h2>
+        <p>Amount: ${amount} ${currency}</p>
+        <p>For: ${name} (${email})</p>
+        <p>Purpose: ${note || 'General Justice Dynamics support / product'}</p>`;
+      if (['CAD','USD','EUR','GBP','AUD','JPY','CHF','CNY','INR','BRL'].includes(currency)) {
+        instructions += `<p>Fiat path: Proceed to Shopify checkout on justicedynamics.ca (currency will be converted to CAD where possible). Or contact for wire/ACH details.</p>
+          <p><a href="https://justicedynamics.ca" target="_blank">Open Justice Dynamics Store</a></p>`;
+      } else {
+        instructions += `<p>Crypto rail: Send exactly ${amount} ${currency} to the Justice Dynamics wallet (addresses configured per network after owner approval). Network fees apply. Include email in memo if supported.</p>
+          <p>Supported networks: BTC (Bitcoin), ETH (Ethereum mainnet + L2s), stablecoins on major chains (ERC20, TRC20, Solana, etc.).</p>
+          <p>Justice Dynamics Wallet (wallet of wallets) aggregates and routes across providers. Pending explicit approval to publish live addresses.</p>`;
+      }
+      instructions += `<p>This portal plugs into Shopify store justicedynamics.ca and domains justdynamics.ca / justdynamics.com. No payment processed until owner approval.</p>`;
+      const res = document.getElementById('result');
+      res.innerHTML = instructions;
+      res.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
