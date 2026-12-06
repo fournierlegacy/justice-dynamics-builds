@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scale of the Soul Wallet Aggregator | Justice Dynamics</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 1rem; background: #0a0a0a; color: #eee; }
+    h1 { color: #d4af37; }
+    .wallet { border: 1px solid #d4af37; padding: 1rem; margin: 1rem 0; }
+    select, input, button { padding: 0.5rem; margin: 0.25rem; }
+    button { background: #d4af37; color: #000; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Scale of the Soul</h1>
+  <p>Justice Dynamics Wallet — Wallet of Wallets | Fournier Legacy</p>
+  <p>Aggregates and routes across providers. Balance every form of value. Truth without illusion. Plugs into justicedynamics.ca Shopify + justdynamics.ca / justdynamics.com.</p>
+  <div class="wallet">
+    <h2>Route Value</h2>
+    <form id="route">
+      <label>From provider/rail <select id="from" required>
+        <option value="shopify">Shopify (justicedynamics.ca)</option>
+        <option value="btc">BTC</option>
+        <option value="eth">ETH / ERC20</option>
+        <option value="sol">Solana</option>
+        <option value="usdt">USDT multi-chain</option>
+        <option value="usdc">USDC</option>
+        <option value="fiat">Fiat wire/ACH</option>
+      </select></label>
+      <label>To <select id="to" required>
+        <option value="jd-wallet">Justice Dynamics Wallet</option>
+        <option value="shopify">Shopify payout</option>
+        <option value="external">External address</option>
+      </select></label>
+      <label>Amount <input type="number" id="amt" step="any" min="0" required></label>
+      <label>Asset <input type="text" id="asset" placeholder="BTC, CAD, USDT..." required></label>
+      <button type="submit">Generate Route Instructions</button>
+    </form>
+    <div id="out" style="margin-top:1rem; display:none;"></div>
+  </div>
+  <p>No live addresses, no payments, no settings changes. Pending explicit owner approval to activate rails.</p>
+  <script>
+    document.getElementById('route').addEventListener('submit', e => {
+      e.preventDefault();
+      const from = document.getElementById('from').value;
+      const to = document.getElementById('to').value;
+      const amt = document.getElementById('amt').value;
+      const asset = document.getElementById('asset').value;
+      document.getElementById('out').innerHTML = `<h3>Route prepared</h3><p>${amt} ${asset} from ${from} → ${to}</p><p>Aggregated via Justice Dynamics Wallet of Wallets. Connects to Shopify store and justdynamics domains. Execute only after owner approval.</p>`;
+      document.getElementById('out').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
