@@ -1,0 +1,38 @@
+{
+  "operationName": "FairMeasureCreateCodeDiscount",
+  "query": "mutation FairMeasureCreateCodeDiscount($basicCodeDiscount: DiscountCodeBasicInput!) {\n  discountCodeBasicCreate(basicCodeDiscount: $basicCodeDiscount) {\n    codeDiscountNode {\n      id\n      codeDiscount {\n        ... on DiscountCodeBasic {\n          title\n          status\n          startsAt\n          endsAt\n          summary\n          usageLimit\n        }\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+  "variables": {
+    "basicCodeDiscount": {
+      "title": "Anvil Delivery Verification Test \u2014 100% off (1 use)",
+      "code": "ANVIL-DELIVERY-TEST",
+      "startsAt": "2026-12-18T15:00:00Z",
+      "endsAt": "2026-12-20T15:00:00Z",
+      "usageLimit": 1,
+      "appliesOncePerCustomer": true,
+      "context": {
+        "all": "ALL"
+      },
+      "combinesWith": {
+        "orderDiscounts": false,
+        "productDiscounts": false,
+        "shippingDiscounts": false
+      },
+      "customerGets": {
+        "value": {
+          "percentage": 1.0
+        },
+        "items": {
+          "products": {
+            "productsToAdd": [
+              "gid://shopify/Product/15405271744567",
+              "gid://shopify/Product/15405271875639",
+              "gid://shopify/Product/15405272072247",
+              "gid://shopify/Product/15405271679031",
+              "gid://shopify/Product/15405272236087"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

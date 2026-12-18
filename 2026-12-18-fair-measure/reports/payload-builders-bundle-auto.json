@@ -1,0 +1,40 @@
+{
+  "operationName": "FairMeasureCreateAutomaticDiscount",
+  "query": "mutation FairMeasureCreateAutomaticDiscount($automaticBasicDiscount: DiscountAutomaticBasicInput!) {\n  discountAutomaticBasicCreate(automaticBasicDiscount: $automaticBasicDiscount) {\n    automaticDiscountNode {\n      id\n      automaticDiscount {\n        ... on DiscountAutomaticBasic {\n          title\n          status\n          startsAt\n          endsAt\n          summary\n        }\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+  "variables": {
+    "automaticBasicDiscount": {
+      "title": "Builder's Bundle \u2014 15% off 2+ Digital Kits",
+      "startsAt": "2026-12-19T05:00:00Z",
+      "endsAt": "2027-01-02T04:59:59Z",
+      "context": {
+        "all": "ALL"
+      },
+      "combinesWith": {
+        "orderDiscounts": false,
+        "productDiscounts": false,
+        "shippingDiscounts": false
+      },
+      "minimumRequirement": {
+        "quantity": {
+          "greaterThanOrEqualToQuantity": "2"
+        }
+      },
+      "customerGets": {
+        "value": {
+          "percentage": 0.15
+        },
+        "items": {
+          "products": {
+            "productsToAdd": [
+              "gid://shopify/Product/15405271744567",
+              "gid://shopify/Product/15405271875639",
+              "gid://shopify/Product/15405272072247",
+              "gid://shopify/Product/15405271679031",
+              "gid://shopify/Product/15405272236087"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

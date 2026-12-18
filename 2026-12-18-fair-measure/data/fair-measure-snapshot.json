@@ -1,0 +1,155 @@
+{
+  "capturedAt": "2026-12-18T15:20:00Z",
+  "store": {
+    "name": "Justice Dynamics",
+    "domain": "justicedynamics.ca",
+    "adminSlug": "uma1df-10",
+    "plan": "Basic",
+    "currencyCode": "CAD",
+    "timezone": "America/Toronto",
+    "utcOffset": "-05:00"
+  },
+  "discounts": [
+    {
+      "id": "gid://shopify/DiscountCodeNode/1618025775159",
+      "discount": {
+        "__typename": "DiscountCodeBasic",
+        "title": "Black Friday Cyber Monday 2026 — 30% off everything",
+        "status": "EXPIRED",
+        "startsAt": "2026-11-27T05:00:00Z",
+        "endsAt": "2026-12-02T04:59:00Z",
+        "summary": "30% off entire order",
+        "usageLimit": null,
+        "appliesOncePerCustomer": false,
+        "codes": {
+          "nodes": [
+            {
+              "code": "BFCM30"
+            }
+          ]
+        },
+        "combinesWith": {
+          "orderDiscounts": false,
+          "productDiscounts": false,
+          "shippingDiscounts": false
+        }
+      }
+    }
+  ],
+  "activeProducts": [
+    {
+      "id": "gid://shopify/Product/15405271679031",
+      "title": "Justice Dynamics AI Command Pack v2.1",
+      "handle": "justice-dynamics-ai-command-pack",
+      "productType": "Digital Product",
+      "status": "ACTIVE",
+      "isGiftCard": false,
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/67609941442615",
+            "title": "Default Title",
+            "price": "79.00",
+            "compareAtPrice": null,
+            "availableForSale": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "gid://shopify/Product/15405271744567",
+      "title": "Justice Dynamics Fiction-to-Fact Workbook v2.1",
+      "handle": "justice-dynamics-fiction-to-fact-workbook",
+      "productType": "Digital Product",
+      "status": "ACTIVE",
+      "isGiftCard": false,
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/67609941540919",
+            "title": "Default Title",
+            "price": "39.00",
+            "compareAtPrice": null,
+            "availableForSale": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "gid://shopify/Product/15405271875639",
+      "title": "Justice Dynamics Project Launch Kit — Workbook Edition v2.0.1",
+      "handle": "justice-dynamics-project-launch-kit",
+      "productType": "Digital Product",
+      "status": "ACTIVE",
+      "isGiftCard": false,
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/67609941671991",
+            "title": "Default Title",
+            "price": "49.00",
+            "compareAtPrice": null,
+            "availableForSale": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "gid://shopify/Product/15405272072247",
+      "title": "Justice Origins Creator Add-On v2.2",
+      "handle": "justice-origins-creator-add-on",
+      "productType": "Digital Product",
+      "status": "ACTIVE",
+      "isGiftCard": false,
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/67609941966903",
+            "title": "Default Title",
+            "price": "59.00",
+            "compareAtPrice": null,
+            "availableForSale": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "gid://shopify/Product/15405272236087",
+      "title": "Justice Dynamics Future Engine v1.2 — Local Research Prototype",
+      "handle": "justice-dynamics-future-engine-v1",
+      "productType": "Digital Product",
+      "status": "ACTIVE",
+      "isGiftCard": false,
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/67609942229047",
+            "title": "Default Title",
+            "price": "99.00",
+            "compareAtPrice": null,
+            "availableForSale": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "gid://shopify/Product/15409940824119",
+      "title": "One-Workflow Diagnostic: CA$250 Business Process Review",
+      "handle": "justice-dynamics-workflow-diagnostic-one-workflow",
+      "productType": "Business Workflow Audit",
+      "status": "ACTIVE",
+      "isGiftCard": false,
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/67637393031223",
+            "title": "One Workflow Review",
+            "price": "250.00",
+            "compareAtPrice": null,
+            "availableForSale": true
+          }
+        ]
+      }
+    }
+  ]
+}
