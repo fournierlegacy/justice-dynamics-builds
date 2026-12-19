@@ -1,0 +1,453 @@
+<section
+  class="builders-compass"
+  data-section-id="{{ section.id }}"
+  data-show-atc="{{ section.settings.show_add_to_cart }}"
+  style="--bc-bg: {{ section.settings.background_color }}; --bc-accent: {{ section.settings.accent_color }}; --bc-text: {{ section.settings.text_color }};"
+>
+  <div class="builders-compass__inner">
+    {% if section.settings.eyebrow != blank %}
+      <p class="builders-compass__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {% endif %}
+    <h2 class="builders-compass__heading">{{ section.settings.heading | escape }}</h2>
+    {% if section.settings.subheading != blank %}
+      <p class="builders-compass__subheading">{{ section.settings.subheading | escape }}</p>
+    {% endif %}
+
+    <div class="builders-compass__steps">
+      <fieldset class="builders-compass__step">
+        <legend class="builders-compass__legend">1. What are you trying to build right now?</legend>
+        <div class="builders-compass__options">
+          <button type="button" class="builders-compass__option" data-bc-group="goal" data-bc-value="automate" aria-pressed="false">Automate work with AI prompts &amp; workflows</button>
+          <button type="button" class="builders-compass__option" data-bc-group="goal" data-bc-value="launch" aria-pressed="false">Plan and launch a concrete project</button>
+          <button type="button" class="builders-compass__option" data-bc-group="goal" data-bc-value="create" aria-pressed="false">Build worlds, games, or turn ideas into reality</button>
+          <button type="button" class="builders-compass__option" data-bc-group="goal" data-bc-value="research" aria-pressed="false">Map future trends &amp; run a research prototype</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="builders-compass__step">
+        <legend class="builders-compass__legend">2. How do you prefer to work?</legend>
+        <div class="builders-compass__options">
+          <button type="button" class="builders-compass__option" data-bc-group="format" data-bc-value="workbook" aria-pressed="false">Self-paced workbook (start fast on my own)</button>
+          <button type="button" class="builders-compass__option" data-bc-group="format" data-bc-value="toolkit" aria-pressed="false">Hands-on toolkit / local prototype</button>
+          <button type="button" class="builders-compass__option" data-bc-group="format" data-bc-value="guided" aria-pressed="false">Human-delivered 1-on-1 business review</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="builders-compass__step">
+        <legend class="builders-compass__legend">3. What is your target budget ({{ cart.currency.iso_code }})?</legend>
+        <div class="builders-compass__options">
+          <button type="button" class="builders-compass__option" data-bc-group="budget" data-bc-value="under_55" aria-pressed="false">Under CA$55 (Starter / Gift)</button>
+          <button type="button" class="builders-compass__option" data-bc-group="budget" data-bc-value="mid_55_100" aria-pressed="false">CA$55 &ndash; CA$100 (Builder Kit)</button>
+          <button type="button" class="builders-compass__option" data-bc-group="budget" data-bc-value="over_100" aria-pressed="false">CA$100+ (Full Diagnostic)</button>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="builders-compass__catalog" hidden>
+      {% for block in section.blocks %}
+        {% assign rec_product = block.settings.product %}
+        {% if rec_product != blank and rec_product.available %}
+          {% assign rec_variant = rec_product.selected_or_first_available_variant %}
+          <article
+            class="builders-compass__item"
+            data-bc-item
+            data-bc-title="{{ rec_product.title | escape }}"
+            data-bc-url="{{ rec_product.url }}"
+            data-bc-price="{{ rec_product.price | divided_by: 100.0 }}"
+            data-bc-price-formatted="{{ rec_product.price | money_with_currency | escape }}"
+            data-bc-variant-id="{{ rec_variant.id }}"
+            data-bc-goal="{{ block.settings.primary_goal }}"
+            data-bc-format="{{ block.settings.primary_format }}"
+            data-bc-summary="{{ block.settings.best_for | escape }}"
+            data-bc-note="{{ block.settings.honesty_note | escape }}"
+            {{ block.shopify_attributes }}
+          >
+            {% if rec_product.featured_image != blank %}
+              {{ rec_product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', class: 'builders-compass__thumb' }}
+            {% endif %}
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="builders-compass__result" data-bc-result aria-live="polite" hidden></div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .builders-compass {
+    background: var(--bc-bg, #0f172a);
+    color: var(--bc-text, #f8fafc);
+    padding: 3rem 1.25rem;
+  }
+  .builders-compass__inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .builders-compass__eyebrow {
+    margin: 0 0 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bc-accent, #f59e0b);
+  }
+  .builders-compass__heading {
+    margin: 0 0 0.5rem;
+    font-size: 1.9rem;
+    line-height: 1.2;
+  }
+  .builders-compass__subheading {
+    margin: 0 0 1.5rem;
+    opacity: 0.82;
+  }
+  .builders-compass__step {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 1.15rem 1.25rem;
+    margin: 0 0 1rem;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .builders-compass__legend {
+    font-weight: 600;
+    padding: 0 0.35rem;
+  }
+  .builders-compass__options {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.75rem;
+  }
+  .builders-compass__option {
+    width: 100%;
+    text-align: left;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .builders-compass__option:hover,
+  .builders-compass__option[aria-pressed="true"] {
+    border-color: var(--bc-accent, #f59e0b);
+  }
+  .builders-compass__option[aria-pressed="true"] {
+    background: rgba(245, 158, 11, 0.15);
+    font-weight: 600;
+  }
+  .builders-compass__result {
+    margin-top: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 14px;
+    border: 2px solid var(--bc-accent, #f59e0b);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .builders-compass__result-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--bc-accent, #f59e0b);
+    margin: 0.25rem 0 0.6rem;
+  }
+  .builders-compass__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .builders-compass__cta {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    background: var(--bc-accent, #f59e0b);
+    color: #0f172a;
+    font-weight: 700;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .builders-compass__secondary {
+    display: inline-block;
+    padding: 0.75rem 1.1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .builders-compass__note {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+  .builders-compass__runner {
+    margin-top: 0.85rem;
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+  .builders-compass__runner a {
+    color: var(--bc-accent, #f59e0b);
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function budgetPoints(price, budget) {
+      if (budget === 'under_55') return price <= 55 ? 4 : price <= 100 ? -2 : -5;
+      if (budget === 'mid_55_100') return price >= 55 && price <= 100 ? 4 : price < 55 ? 2 : -2;
+      return price > 100 ? 5 : 1;
+    }
+
+    document.querySelectorAll('.builders-compass').forEach(function (root) {
+      var showAtc = root.getAttribute('data-show-atc') === 'true';
+      var resultBox = root.querySelector('[data-bc-result]');
+      var items = Array.prototype.slice.call(root.querySelectorAll('[data-bc-item]')).map(function (el) {
+        return {
+          title: el.getAttribute('data-bc-title') || '',
+          url: el.getAttribute('data-bc-url') || '#',
+          price: parseFloat(el.getAttribute('data-bc-price') || '0'),
+          priceFormatted: el.getAttribute('data-bc-price-formatted') || '',
+          variantId: el.getAttribute('data-bc-variant-id') || '',
+          goal: el.getAttribute('data-bc-goal') || '',
+          format: el.getAttribute('data-bc-format') || '',
+          summary: el.getAttribute('data-bc-summary') || '',
+          note: el.getAttribute('data-bc-note') || ''
+        };
+      });
+
+      var state = { goal: null, format: null, budget: null };
+
+      function render() {
+        if (!state.goal || !state.format || !state.budget || !items.length) {
+          resultBox.hidden = true;
+          return;
+        }
+        var ranked = items
+          .map(function (item) {
+            var score =
+              (item.goal === state.goal ? 5 : 0) +
+              (item.format === state.format ? 4 : 0) +
+              budgetPoints(item.price, state.budget);
+            return { item: item, score: score };
+          })
+          .sort(function (a, b) {
+            return b.score - a.score || a.item.price - b.item.price;
+          });
+
+        var top = ranked[0].item;
+        var alt = ranked[1] ? ranked[1].item : null;
+
+        resultBox.innerHTML = '';
+
+        var badge = document.createElement('p');
+        badge.className = 'builders-compass__eyebrow';
+        badge.textContent = 'Recommended Starting Point';
+        resultBox.appendChild(badge);
+
+        var title = document.createElement('h3');
+        title.textContent = top.title;
+        resultBox.appendChild(title);
+
+        var priceEl = document.createElement('div');
+        priceEl.className = 'builders-compass__result-price';
+        priceEl.textContent = top.priceFormatted;
+        resultBox.appendChild(priceEl);
+
+        if (top.summary) {
+          var summary = document.createElement('p');
+          summary.textContent = top.summary;
+          resultBox.appendChild(summary);
+        }
+
+        var actions = document.createElement('div');
+        actions.className = 'builders-compass__actions';
+
+        var link = document.createElement('a');
+        link.className = 'builders-compass__cta';
+        link.href = top.url;
+        link.textContent = 'Explore This Offering';
+        actions.appendChild(link);
+
+        if (showAtc && top.variantId) {
+          var form = document.createElement('form');
+          form.method = 'post';
+          form.action = '/cart/add';
+          var input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = 'id';
+          input.value = top.variantId;
+          var btn = document.createElement('button');
+          btn.type = 'submit';
+          btn.className = 'builders-compass__secondary';
+          btn.textContent = 'Add to Cart';
+          form.appendChild(input);
+          form.appendChild(btn);
+          actions.appendChild(form);
+        }
+
+        var reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'builders-compass__secondary';
+        reset.textContent = 'Start Over';
+        reset.addEventListener('click', function () {
+          state.goal = null;
+          state.format = null;
+          state.budget = null;
+          root.querySelectorAll('.builders-compass__option').forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+          });
+          resultBox.hidden = true;
+        });
+        actions.appendChild(reset);
+        resultBox.appendChild(actions);
+
+        if (alt) {
+          var runner = document.createElement('p');
+          runner.className = 'builders-compass__runner';
+          runner.appendChild(document.createTextNode('Runner-up: '));
+          var altLink = document.createElement('a');
+          altLink.href = alt.url;
+          altLink.textContent = alt.title + ' (' + alt.priceFormatted + ')';
+          runner.appendChild(altLink);
+          resultBox.appendChild(runner);
+        }
+
+        if (top.note) {
+          var note = document.createElement('p');
+          note.className = 'builders-compass__note';
+          note.textContent = top.note;
+          resultBox.appendChild(note);
+        }
+
+        resultBox.hidden = false;
+      }
+
+      root.querySelectorAll('.builders-compass__option').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var grp = btn.getAttribute('data-bc-group');
+          state[grp] = btn.getAttribute('data-bc-value');
+          root.querySelectorAll('.builders-compass__option[data-bc-group="' + grp + '"]').forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          render();
+        });
+      });
+    });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Builder's Compass",
+  "tag": "section",
+  "class": "section-builders-compass",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "Justice Dynamics · Guided Kit Finder"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find Your Starting Kit in 3 Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Builder, not barbarian. Answer three quick questions to match with the live Justice Dynamics kit or workflow diagnostic that fits your goal and CAD budget."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_add_to_cart",
+      "label": "Enable direct Add to Cart (turn on only after download delivery is verified)",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#0f172a"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#f59e0b"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#f8fafc"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "recommendation",
+      "name": "Recommended Offering",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Live Shopify product"
+        },
+        {
+          "type": "select",
+          "id": "primary_goal",
+          "label": "Primary goal match",
+          "options": [
+            { "value": "automate", "label": "Automate with AI prompts & workflows" },
+            { "value": "launch", "label": "Plan and launch a project" },
+            { "value": "create", "label": "Worldbuilding, games, or idea-to-reality" },
+            { "value": "research", "label": "Future trends & research prototype" }
+          ],
+          "default": "launch"
+        },
+        {
+          "type": "select",
+          "id": "primary_format",
+          "label": "Primary work style match",
+          "options": [
+            { "value": "workbook", "label": "Self-paced workbook" },
+            { "value": "toolkit", "label": "Hands-on toolkit / prototype" },
+            { "value": "guided", "label": "Human-delivered 1-on-1 review" }
+          ],
+          "default": "workbook"
+        },
+        {
+          "type": "textarea",
+          "id": "best_for",
+          "label": "Who this is best for",
+          "default": "Builders who want a clear, practical starting point."
+        },
+        {
+          "type": "text",
+          "id": "honesty_note",
+          "label": "Delivery / scope note",
+          "default": "Review full delivery and scope details on the product page before ordering."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Builder's Compass",
+      "blocks": [
+        { "type": "recommendation", "settings": { "primary_goal": "create", "primary_format": "workbook" } },
+        { "type": "recommendation", "settings": { "primary_goal": "launch", "primary_format": "workbook" } },
+        { "type": "recommendation", "settings": { "primary_goal": "automate", "primary_format": "toolkit" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Builder's Compass Preview — Justice Dynamics (2026-12-19)</title><style>:root{--bg:#0f172a;--card:#1e293b;--border:#334155;--accent:#f59e0b;--text:#f8fafc;--muted:#94a3b8;}*{box-sizing:border-box}body{margin:0;padding:2rem 1rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}.wrap{max-width:780px;margin:0 auto}.badge{display:inline-block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:.4rem}h1{margin:0 0 .5rem;font-size:1.9rem}.sub{color:var(--muted);margin:0 0 1.5rem}.step{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem}.step h2{margin:0 0 .75rem;font-size:1.05rem}.opts{display:grid;gap:.6rem}.opt{text-align:left;width:100%;padding:.8rem 1rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-size:.95rem}.opt:hover,.opt[aria-pressed="true"]{border-color:var(--accent)}.opt[aria-pressed="true"]{background:rgba(245,158,11,.14);font-weight:600}.result{background:linear-gradient(145deg,#1e293b,#0f172a);border:2px solid var(--accent);border-radius:14px;padding:1.5rem;margin-top:1.25rem}.price{font-size:1.35rem;font-weight:700;color:var(--accent)}.cta{display:inline-block;margin-top:.9rem;padding:.75rem 1.25rem;border-radius:8px;background:var(--accent);color:#0f172a;font-weight:700;text-decoration:none}.reset{margin-left:.75rem;background:transparent;border:1px solid var(--border);color:var(--text);padding:.7rem 1rem;border-radius:8px;cursor:pointer}.runner{margin-top:1rem;font-size:.92rem;color:var(--muted)}.runner a{color:#fbbf24}.notice{margin-top:.9rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);padding-top:.75rem}</style></head><body><div class="wrap"><span class="badge">Justice Dynamics · Builder's Compass (Local Preview)</span><h1>Find Your Starting Kit in 3 Questions</h1><p class="sub">Builder, not barbarian. Answer three quick questions to match with the live Justice Dynamics kit or diagnostic that fits your goal and CAD budget.</p><div class="step"><h2>1. What are you trying to build right now?</h2><div class="opts"><button type="button" class="opt" data-group="goal" data-val="automate" aria-pressed="false">Automate work with AI prompts &amp; workflows</button><button type="button" class="opt" data-group="goal" data-val="launch" aria-pressed="false">Plan and launch a concrete project</button><button type="button" class="opt" data-group="goal" data-val="create" aria-pressed="false">Build worlds, games, or turn ideas into reality</button><button type="button" class="opt" data-group="goal" data-val="research" aria-pressed="false">Map future trends &amp; run a research prototype</button></div></div><div class="step"><h2>2. How do you prefer to work?</h2><div class="opts"><button type="button" class="opt" data-group="format" data-val="workbook" aria-pressed="false">Self-paced workbook (start fast on my own)</button><button type="button" class="opt" data-group="format" data-val="toolkit" aria-pressed="false">Hands-on toolkit / local prototype</button><button type="button" class="opt" data-group="format" data-val="guided" aria-pressed="false">Human-delivered 1-on-1 business review</button></div></div><div class="step"><h2>3. What is your target budget (CAD)?</h2><div class="opts"><button type="button" class="opt" data-group="budget" data-val="under_55" aria-pressed="false">Under CA$55 (Starter / Gift)</button><button type="button" class="opt" data-group="budget" data-val="mid_55_100" aria-pressed="false">CA$55 - CA$100 (Builder Kit)</button><button type="button" class="opt" data-group="budget" data-val="over_100" aria-pressed="false">CA$100+ (Full Diagnostic)</button></div></div><div id="bc-result" class="result" aria-live="polite" hidden></div></div><script>const PRODUCTS=[
+  {
+    "handle": "justice-dynamics-ai-command-pack",
+    "title": "Justice Dynamics AI Command Pack v2.1",
+    "shortName": "AI Command Pack v2.1",
+    "tagline": "Structured AI prompt & automation command library.",
+    "bestFor": "Operators and builders ready to standardize daily AI prompts and automation workflows.",
+    "price": 79.0,
+    "currency": "CAD",
+    "url": "https://justicedynamics.ca/products/justice-dynamics-ai-command-pack",
+    "productType": "Digital Product",
+    "deliveryUnverified": true,
+    "goals": {
+      "automate": 5,
+      "launch": 2
+    },
+    "formats": {
+      "toolkit": 4,
+      "workbook": 2,
+      "guided": 1
+    }
+  },
+  {
+    "handle": "justice-dynamics-fiction-to-fact-workbook",
+    "title": "Justice Dynamics Fiction-to-Fact Workbook v2.1",
+    "shortName": "Fiction-to-Fact Workbook v2.1",
+    "tagline": "Turn bold ideas into grounded, testable steps.",
+    "bestFor": "Makers and thinkers who want a fast CA$39 workbook to move an idea from concept to reality.",
+    "price": 39.0,
+    "currency": "CAD",
+    "url": "https://justicedynamics.ca/products/justice-dynamics-fiction-to-fact-workbook",
+    "productType": "Digital Product",
+    "deliveryUnverified": true,
+    "goals": {
+      "create": 4,
+      "research": 2,
+      "launch": 1
+    },
+    "formats": {
+      "workbook": 4,
+      "toolkit": 1
+    }
+  },
+  {
+    "handle": "justice-dynamics-project-launch-kit",
+    "title": "Justice Dynamics Project Launch Kit \u2014 Workbook Edition v2.0.1",
+    "shortName": "Project Launch Kit v2.0.1",
+    "tagline": "Structured workbook for taking a project from plan to launch.",
+    "bestFor": "Builders who need a clear launch checklist and execution rhythm under CA$50.",
+    "price": 49.0,
+    "currency": "CAD",
+    "url": "https://justicedynamics.ca/products/justice-dynamics-project-launch-kit",
+    "productType": "Digital Product",
+    "deliveryUnverified": true,
+    "goals": {
+      "launch": 5,
+      "automate": 1
+    },
+    "formats": {
+      "workbook": 4,
+      "toolkit": 2
+    }
+  },
+  {
+    "handle": "justice-origins-creator-add-on",
+    "title": "Justice Origins Creator Add-On v2.2",
+    "shortName": "Justice Origins Creator Add-On v2.2",
+    "tagline": "Worldbuilding and game-creation tools for creators.",
+    "bestFor": "Game designers, writers, and worldbuilders expanding the Justice Origins universe.",
+    "price": 59.0,
+    "currency": "CAD",
+    "url": "https://justicedynamics.ca/products/justice-origins-creator-add-on",
+    "productType": "Digital Product",
+    "deliveryUnverified": true,
+    "goals": {
+      "create": 5,
+      "launch": 1
+    },
+    "formats": {
+      "toolkit": 4,
+      "workbook": 2
+    }
+  },
+  {
+    "handle": "justice-dynamics-future-engine-v1",
+    "title": "Justice Dynamics Future Engine v1.2 \u2014 Local Research Prototype",
+    "shortName": "Future Engine v1.2 Prototype",
+    "tagline": "Local research prototype & technology radar for foresight.",
+    "bestFor": "Researchers and strategists exploring open futures with a hands-on local prototype.",
+    "price": 99.0,
+    "currency": "CAD",
+    "url": "https://justicedynamics.ca/products/justice-dynamics-future-engine-v1",
+    "productType": "Digital Product",
+    "deliveryUnverified": true,
+    "goals": {
+      "research": 5,
+      "automate": 2
+    },
+    "formats": {
+      "toolkit": 5,
+      "workbook": 1
+    }
+  },
+  {
+    "handle": "justice-dynamics-workflow-diagnostic-one-workflow",
+    "title": "One-Workflow Diagnostic: CA$250 Business Process Review",
+    "shortName": "One-Workflow Diagnostic (Service)",
+    "tagline": "Human-delivered business process review for one key workflow.",
+    "bestFor": "Business owners who want a direct, human-led audit of one real operational bottleneck.",
+    "price": 250.0,
+    "currency": "CAD",
+    "url": "https://justicedynamics.ca/products/justice-dynamics-workflow-diagnostic-one-workflow",
+    "productType": "Business Workflow Audit",
+    "deliveryUnverified": false,
+    "goals": {
+      "automate": 4,
+      "launch": 3,
+      "research": 2
+    },
+    "formats": {
+      "guided": 6,
+      "toolkit": 1
+    }
+  }
+];const state={goal:null,format:null,budget:null};function budgetScore(price,b){if(b==="under_55")return price<=55?4:(price<=100?-2:-5);if(b==="mid_55_100")return(price>=55&&price<=100)?4:(price<55?2:-2);return price>100?5:1;}function render(){const box=document.getElementById("bc-result");if(!state.goal||!state.format||!state.budget){box.hidden=true;return;}const ranked=PRODUCTS.map(function(p){return{p:p,score:(p.goals[state.goal]||0)+(p.formats[state.format]||0)+budgetScore(p.price,state.budget)};}).sort(function(a,b){return(b.score-a.score)||(a.p.price-b.p.price);});const top=ranked[0].p;const alt=ranked[1]?ranked[1].p:null;const notice=top.deliveryUnverified?"Note: Digital download delivery is currently being verified on JusticeDynamics.ca. Review the product listing before ordering.":"Note: Human-delivered service review. Review scope and scheduling details on the product page.";box.innerHTML="<span class=\"badge\">Recommended Match</span><h2 style=\"margin:.2rem 0 .4rem\">"+top.title+"</h2><div class=\"price\">CA$"+top.price.toFixed(2)+" "+top.currency+"</div><p>"+top.bestFor+"</p><a class=\"cta\" href=\""+top.url+"\" target=\"_blank\" rel=\"noopener\">Explore This Offering →</a><button type=\"button\" class=\"reset\" id=\"bc-reset\">Start Over</button>"+(alt?"<div class=\"runner\">Runner-up: <a href=\""+alt.url+"\" target=\"_blank\" rel=\"noopener\">"+alt.shortName+"</a> (CA$"+alt.price.toFixed(2)+")</div>":"")+"<div class=\"notice\">"+notice+"</div>";box.hidden=false;document.getElementById("bc-reset").addEventListener("click",function(){state.goal=state.format=state.budget=null;document.querySelectorAll(".opt").forEach(function(b){b.setAttribute("aria-pressed","false");});box.hidden=true;});}document.querySelectorAll(".opt").forEach(function(btn){btn.addEventListener("click",function(){var g=btn.dataset.group;state[g]=btn.dataset.val;document.querySelectorAll(".opt[data-group=\""+g+"\"]").forEach(function(b){b.setAttribute("aria-pressed","false");});btn.setAttribute("aria-pressed","true");render();});});</script></body></html>

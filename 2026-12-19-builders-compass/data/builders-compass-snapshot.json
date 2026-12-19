@@ -1,0 +1,199 @@
+{
+  "captured_at": "2026-12-19T10:10:00-05:00",
+  "shop": {
+    "name": "Justice Dynamics",
+    "myshopifyDomain": "uma1df-10.myshopify.com",
+    "primaryDomain": {
+      "url": "https://justicedynamics.ca",
+      "host": "justicedynamics.ca"
+    },
+    "currencyCode": "CAD",
+    "ianaTimezone": "America/Toronto"
+  },
+  "active_products": [
+    {
+      "id": "gid://shopify/Product/15405271679031",
+      "title": "Justice Dynamics AI Command Pack v2.1",
+      "handle": "justice-dynamics-ai-command-pack",
+      "status": "ACTIVE",
+      "product_type": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "tags": [
+        "AI Command",
+        "Automation",
+        "Digital Product",
+        "Justice Dynamics",
+        "Prompts",
+        "Systems & AI"
+      ],
+      "published_at": "2026-12-09T02:23:44Z",
+      "online_store_url": "https://justicedynamics.ca/products/justice-dynamics-ai-command-pack",
+      "price_cad": 79,
+      "currency": "CAD",
+      "primary_variant": {
+        "id": "gid://shopify/ProductVariant/67609941442615",
+        "legacy_id": "67609941442615",
+        "title": "Default Title",
+        "price": "79.00",
+        "available_for_sale": true
+      },
+      "featured_image_url": "https://cdn.shopify.com/s/files/1/0789/2185/9127/files/justice-dynamics-ai-command-pack.png?v=1791643423",
+      "featured_image_alt": "Justice Dynamics AI Command Pack digital product",
+      "delivery_unverified_notice": true,
+      "description_excerpt": "Informational resource preview. JusticeDynamics.ca is an information and support site, not a direct purchase route. A candidate file is recorded for this listing; buyer receipt and download delivery have not been verified. The descriptions below explain the in"
+    },
+    {
+      "id": "gid://shopify/Product/15405271744567",
+      "title": "Justice Dynamics Fiction-to-Fact Workbook v2.1",
+      "handle": "justice-dynamics-fiction-to-fact-workbook",
+      "status": "ACTIVE",
+      "product_type": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "tags": [
+        "Digital Product",
+        "Fiction-to-Fact",
+        "Future Lab",
+        "Innovation",
+        "Justice Dynamics",
+        "Workbook"
+      ],
+      "published_at": "2026-12-09T02:23:44Z",
+      "online_store_url": "https://justicedynamics.ca/products/justice-dynamics-fiction-to-fact-workbook",
+      "price_cad": 39,
+      "currency": "CAD",
+      "primary_variant": {
+        "id": "gid://shopify/ProductVariant/67609941540919",
+        "legacy_id": "67609941540919",
+        "title": "Default Title",
+        "price": "39.00",
+        "available_for_sale": true
+      },
+      "featured_image_url": "https://cdn.shopify.com/s/files/1/0789/2185/9127/files/justice-dynamics-fiction-to-fact-workbook.png?v=1791643430",
+      "featured_image_alt": "Justice Dynamics Fiction-to-Fact Workbook digital product",
+      "delivery_unverified_notice": true,
+      "description_excerpt": "Informational resource preview. JusticeDynamics.ca is an information and support site, not a direct purchase route. A candidate file is recorded for this listing; buyer receipt and download delivery have not been verified. The descriptions below explain the in"
+    },
+    {
+      "id": "gid://shopify/Product/15405271875639",
+      "title": "Justice Dynamics Project Launch Kit — Workbook Edition v2.0.1",
+      "handle": "justice-dynamics-project-launch-kit",
+      "status": "ACTIVE",
+      "product_type": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "tags": [
+        "Digital Product",
+        "Execution",
+        "Justice Dynamics",
+        "Launch Kit",
+        "Project Management",
+        "Systems & AI"
+      ],
+      "published_at": "2026-12-09T02:23:43Z",
+      "online_store_url": "https://justicedynamics.ca/products/justice-dynamics-project-launch-kit",
+      "price_cad": 49,
+      "currency": "CAD",
+      "primary_variant": {
+        "id": "gid://shopify/ProductVariant/67609941671991",
+        "legacy_id": "67609941671991",
+        "title": "Default Title",
+        "price": "49.00",
+        "available_for_sale": true
+      },
+      "featured_image_url": "https://cdn.shopify.com/s/files/1/0789/2185/9127/files/justice-dynamics-project-launch-kit.png?v=1791643438",
+      "featured_image_alt": "Justice Dynamics Project Launch Kit digital product",
+      "delivery_unverified_notice": true,
+      "description_excerpt": "Buy on our main store: Project Launch Kit — Workbook Edition on justice-dynamics.comInformational resource preview. JusticeDynamics.ca is an information and support site, not a direct purchase route. A candidate file is recorded for this listing; buyer receipt"
+    },
+    {
+      "id": "gid://shopify/Product/15405272072247",
+      "title": "Justice Origins Creator Add-On v2.2",
+      "handle": "justice-origins-creator-add-on",
+      "status": "ACTIVE",
+      "product_type": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "tags": [
+        "Creator Tools",
+        "Digital Product",
+        "Game Creation",
+        "Justice Dynamics",
+        "Justice Origins",
+        "Worldbuilding"
+      ],
+      "published_at": "2026-12-09T02:23:44Z",
+      "online_store_url": "https://justicedynamics.ca/products/justice-origins-creator-add-on",
+      "price_cad": 59,
+      "currency": "CAD",
+      "primary_variant": {
+        "id": "gid://shopify/ProductVariant/67609941966903",
+        "legacy_id": "67609941966903",
+        "title": "Default Title",
+        "price": "59.00",
+        "available_for_sale": true
+      },
+      "featured_image_url": "https://cdn.shopify.com/s/files/1/0789/2185/9127/files/justice-origins-creator-add-on.png?v=1791643446",
+      "featured_image_alt": "Justice Origins Creator Add-On digital product",
+      "delivery_unverified_notice": true,
+      "description_excerpt": "Informational resource preview. JusticeDynamics.ca is an information and support site, not a direct purchase route. A candidate file is recorded for this listing; buyer receipt and download delivery have not been verified. The descriptions below explain the in"
+    },
+    {
+      "id": "gid://shopify/Product/15405272236087",
+      "title": "Justice Dynamics Future Engine v1.2 — Local Research Prototype",
+      "handle": "justice-dynamics-future-engine-v1",
+      "status": "ACTIVE",
+      "product_type": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "tags": [
+        "Digital Product",
+        "Future Engine",
+        "Future Lab",
+        "Justice Dynamics",
+        "Open Futures",
+        "Technology Radar"
+      ],
+      "published_at": "2026-12-09T02:23:44Z",
+      "online_store_url": "https://justicedynamics.ca/products/justice-dynamics-future-engine-v1",
+      "price_cad": 99,
+      "currency": "CAD",
+      "primary_variant": {
+        "id": "gid://shopify/ProductVariant/67609942229047",
+        "legacy_id": "67609942229047",
+        "title": "Default Title",
+        "price": "99.00",
+        "available_for_sale": true
+      },
+      "featured_image_url": "https://cdn.shopify.com/s/files/1/0789/2185/9127/files/future-desktop.png?v=1795294784",
+      "featured_image_alt": "Screenshot of Future Engine v1.2 local research prototype showing notes, JSON backup controls and a synthetic demonstration record.",
+      "delivery_unverified_notice": true,
+      "description_excerpt": "Informational resource preview. JusticeDynamics.ca is an information and support site, not a direct purchase route. A candidate file is recorded for this listing; buyer receipt and download delivery have not been verified. The descriptions below explain the in"
+    },
+    {
+      "id": "gid://shopify/Product/15409940824119",
+      "title": "One-Workflow Diagnostic: CA$250 Business Process Review",
+      "handle": "justice-dynamics-workflow-diagnostic-one-workflow",
+      "status": "ACTIVE",
+      "product_type": "Business Workflow Audit",
+      "vendor": "Justice Dynamics",
+      "tags": [
+        "Automation",
+        "Justice Dynamics",
+        "Service",
+        "Workflow Diagnostic"
+      ],
+      "published_at": "2026-11-19T01:09:46Z",
+      "online_store_url": "https://justicedynamics.ca/products/justice-dynamics-workflow-diagnostic-one-workflow",
+      "price_cad": 250,
+      "currency": "CAD",
+      "primary_variant": {
+        "id": "gid://shopify/ProductVariant/67637393031223",
+        "legacy_id": "67637393031223",
+        "title": "One Workflow Review",
+        "price": "250.00",
+        "available_for_sale": true
+      },
+      "featured_image_url": "https://cdn.shopify.com/s/files/1/0789/2185/9127/files/justice-dynamics-workflow-diagnostic-brand_7f5e99b3-97dd-4172-be83-9f966dee72e1.png?v=1793030491",
+      "featured_image_alt": "Justice Dynamics brand mark — One-Workflow Diagnostic service",
+      "delivery_unverified_notice": false,
+      "description_excerpt": "Justice Dynamics Workflow DiagnosticInformation and support preview: this is a description of a human-delivered, one-workflow business process review. Any ordering takes place on the separate commercial storefront, not JusticeDynamics.ca.Review one specific wo"
+    }
+  ]
+}
