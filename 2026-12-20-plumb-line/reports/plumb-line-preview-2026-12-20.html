@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Plumb Line — Justice Dynamics Live Offering Comparison Preview</title>
+  <style>
+    :root { --pl-bg: #0b1220; --pl-surface: #111c33; --pl-border: #223456; --pl-text: #eef4ff; --pl-muted: #9eb3d6; --pl-accent: #4da3ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--pl-bg); color: var(--pl-text); padding: 32px 20px; line-height: 1.5; }
+    .pl-wrap { max-width: 1180px; margin: 0 auto; }
+    .pl-eyebrow { color: var(--pl-accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; font-weight: 700; margin: 0 0 8px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .pl-sub { color: var(--pl-muted); margin: 0 0 24px; max-width: 68ch; }
+    .pl-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .pl-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pl-btn { background: var(--pl-surface); color: var(--pl-text); border: 1px solid var(--pl-border); border-radius: 999px; padding: 8px 14px; font-size: 0.9rem; cursor: pointer; }
+    .pl-btn[aria-pressed="true"] { background: var(--pl-accent); color: #06101f; border-color: var(--pl-accent); font-weight: 700; }
+    .pl-status { color: var(--pl-muted); font-size: 0.88rem; margin: 0 0 12px; }
+    .pl-table-wrap { overflow-x: auto; border: 1px solid var(--pl-border); border-radius: 14px; background: var(--pl-surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--pl-border); vertical-align: top; }
+    th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pl-muted); background: rgba(255,255,255,0.03); }
+    tr:last-child td { border-bottom: 0; }
+    .pl-cat { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pl-accent); margin-bottom: 4px; }
+    .pl-title { display: block; color: var(--pl-text); font-weight: 700; text-decoration: none; }
+    .pl-title:hover { text-decoration: underline; }
+    .pl-edition { display: block; color: var(--pl-muted); font-size: 0.82rem; margin-top: 2px; }
+    .pl-price { font-weight: 700; white-space: nowrap; font-size: 1.02rem; }
+    .pl-badge { display: inline-block; background: rgba(77,163,255,0.14); color: var(--pl-text); border: 1px solid rgba(77,163,255,0.3); border-radius: 8px; padding: 4px 8px; font-size: 0.82rem; }
+    .pl-cta { display: inline-block; background: var(--pl-accent); color: #06101f; font-weight: 700; text-decoration: none; padding: 8px 12px; border-radius: 8px; white-space: nowrap; font-size: 0.86rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; color: var(--pl-muted); }
+    .pl-row[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main class="pl-wrap" id="plumb-line-preview">
+    <p class="pl-eyebrow">Justice Dynamics · The Plumb Line</p>
+    <h1>Compare Every Live Offering Side by Side</h1>
+    <p class="pl-sub">Every active digital kit and human-delivered service on justicedynamics.ca measured against the same straight standard: live CAD price, edition, honest delivery status, and SKU.</p>
+    <div class="pl-controls">
+      <div class="pl-filters" role="group" aria-label="Filter offerings">
+        <button type="button" class="pl-btn" data-filter="all" aria-pressed="true">All Offerings (6)</button>
+        <button type="button" class="pl-btn" data-filter="digital" aria-pressed="false">Digital Kits</button>
+        <button type="button" class="pl-btn" data-filter="service" aria-pressed="false">Human Services</button>
+      </div>
+      <button type="button" class="pl-btn" data-sort="asc" aria-pressed="false">Sort: CAD Low → High</button>
+    </div>
+    <p class="pl-status" aria-live="polite">Showing 6 offerings.</p>
+    <div class="pl-table-wrap">
+      <table>
+        <thead><tr><th>Offering</th><th>Price (CAD)</th><th>Best For</th><th>Delivery &amp; Status</th><th>Time to Value</th><th>SKU</th><th>Action</th></tr></thead>
+        <tbody>
+      <tr class="pl-row" data-category="digital" data-price="39.00">
+        <td data-label="Offering">
+          <span class="pl-cat">Digital Kit</span>
+          <a class="pl-title" href="https://justicedynamics.ca/products/justice-dynamics-fiction-to-fact-workbook" target="_blank" rel="noopener">Justice Dynamics Fiction-to-Fact Workbook v2.1</a>
+          <span class="pl-edition">v2.1 Workbook</span>
+        </td>
+        <td data-label="Price (CAD)" class="pl-price">CA$39</td>
+        <td data-label="Best For">Turning raw story, product, or ministry concepts into grounded execution plans</td>
+        <td data-label="Delivery &amp; Status"><span class="pl-badge">Digital download (preview — delivery verification pending)</span></td>
+        <td data-label="Time to Value">60–90 min self-guided</td>
+        <td data-label="SKU"><code>Pending (JD-FFW-21)</code></td>
+        <td data-label="Action"><a class="pl-cta" href="https://justicedynamics.ca/products/justice-dynamics-fiction-to-fact-workbook" target="_blank" rel="noopener">View Details</a></td>
+      </tr>
+      <tr class="pl-row" data-category="digital" data-price="49.00">
+        <td data-label="Offering">
+          <span class="pl-cat">Digital Kit</span>
+          <a class="pl-title" href="https://justicedynamics.ca/products/justice-dynamics-project-launch-kit" target="_blank" rel="noopener">Justice Dynamics Project Launch Kit — Workbook Edition v2.0.1</a>
+          <span class="pl-edition">v2.0.1 Workbook Edition</span>
+        </td>
+        <td data-label="Price (CAD)" class="pl-price">CA$49</td>
+        <td data-label="Best For">Structuring a new project from scope to launch checklist without bloat</td>
+        <td data-label="Delivery &amp; Status"><span class="pl-badge">Digital download (preview — delivery verification pending)</span></td>
+        <td data-label="Time to Value">1–2 hrs self-guided</td>
+        <td data-label="SKU"><code>JD-PLK-13</code></td>
+        <td data-label="Action"><a class="pl-cta" href="https://justicedynamics.ca/products/justice-dynamics-project-launch-kit" target="_blank" rel="noopener">View Details</a></td>
+      </tr>
+      <tr class="pl-row" data-category="digital" data-price="59.00">
+        <td data-label="Offering">
+          <span class="pl-cat">Digital Kit</span>
+          <a class="pl-title" href="https://justicedynamics.ca/products/justice-origins-creator-add-on" target="_blank" rel="noopener">Justice Origins Creator Add-On v2.2</a>
+          <span class="pl-edition">v2.2 Creator Add-On</span>
+        </td>
+        <td data-label="Price (CAD)" class="pl-price">CA$59</td>
+        <td data-label="Best For">Worldbuilders &amp; game creators expanding Justice Origins lore and mechanics</td>
+        <td data-label="Delivery &amp; Status"><span class="pl-badge">Digital download (preview — delivery verification pending)</span></td>
+        <td data-label="Time to Value">1–2 hrs self-guided</td>
+        <td data-label="SKU"><code>Pending (JD-JOC-22)</code></td>
+        <td data-label="Action"><a class="pl-cta" href="https://justicedynamics.ca/products/justice-origins-creator-add-on" target="_blank" rel="noopener">View Details</a></td>
+      </tr>
+      <tr class="pl-row" data-category="digital" data-price="79.00">
+        <td data-label="Offering">
+          <span class="pl-cat">Digital Kit</span>
+          <a class="pl-title" href="https://justicedynamics.ca/products/justice-dynamics-ai-command-pack" target="_blank" rel="noopener">Justice Dynamics AI Command Pack v2.1</a>
+          <span class="pl-edition">v2.1 Prompt &amp; Systems Pack</span>
+        </td>
+        <td data-label="Price (CAD)" class="pl-price">CA$79</td>
+        <td data-label="Best For">Operators standardizing repeatable AI prompts and workflow commands</td>
+        <td data-label="Delivery &amp; Status"><span class="pl-badge">Digital download (preview — delivery verification pending)</span></td>
+        <td data-label="Time to Value">30–60 min setup</td>
+        <td data-label="SKU"><code>Pending (JD-ACP-21)</code></td>
+        <td data-label="Action"><a class="pl-cta" href="https://justicedynamics.ca/products/justice-dynamics-ai-command-pack" target="_blank" rel="noopener">View Details</a></td>
+      </tr>
+      <tr class="pl-row" data-category="digital" data-price="99.00">
+        <td data-label="Offering">
+          <span class="pl-cat">Digital Kit</span>
+          <a class="pl-title" href="https://justicedynamics.ca/products/justice-dynamics-future-engine-v1" target="_blank" rel="noopener">Justice Dynamics Future Engine v1.2 — Local Research Prototype</a>
+          <span class="pl-edition">v1.2 Local Research Prototype</span>
+        </td>
+        <td data-label="Price (CAD)" class="pl-price">CA$99</td>
+        <td data-label="Best For">Researchers &amp; strategists running local foresight and technology-radar scans</td>
+        <td data-label="Delivery &amp; Status"><span class="pl-badge">Digital download (preview — delivery verification pending)</span></td>
+        <td data-label="Time to Value">2+ hrs deep dive</td>
+        <td data-label="SKU"><code>Pending (JD-FE-12)</code></td>
+        <td data-label="Action"><a class="pl-cta" href="https://justicedynamics.ca/products/justice-dynamics-future-engine-v1" target="_blank" rel="noopener">View Details</a></td>
+      </tr>
+      <tr class="pl-row" data-category="service" data-price="250.00">
+        <td data-label="Offering">
+          <span class="pl-cat">Human Service</span>
+          <a class="pl-title" href="https://justicedynamics.ca/products/justice-dynamics-workflow-diagnostic-one-workflow" target="_blank" rel="noopener">One-Workflow Diagnostic: CA$250 Business Process Review</a>
+          <span class="pl-edition">1:1 Process Review</span>
+        </td>
+        <td data-label="Price (CAD)" class="pl-price">CA$250</td>
+        <td data-label="Best For">Business owners who want a human-delivered audit of one bottleneck workflow</td>
+        <td data-label="Delivery &amp; Status"><span class="pl-badge">Human-delivered consultation &amp; written review</span></td>
+        <td data-label="Time to Value">Scheduled 1-workflow review</td>
+        <td data-label="SKU"><code>JD-WD-ONE-250</code></td>
+        <td data-label="Action"><a class="pl-cta" href="https://justicedynamics.ca/products/justice-dynamics-workflow-diagnostic-one-workflow" target="_blank" rel="noopener">View Details</a></td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const root = document.getElementById("plumb-line-preview");
+      const tbody = root.querySelector("tbody");
+      const status = root.querySelector(".pl-status");
+      const filterBtns = Array.from(root.querySelectorAll("[data-filter]"));
+      const sortBtn = root.querySelector("[data-sort]");
+      let activeFilter = "all";
+      let sortDir = "asc";
+      function render() {
+        const rows = Array.from(tbody.querySelectorAll(".pl-row"));
+        rows.sort((a, b) => sortDir === "asc" ? parseFloat(a.dataset.price) - parseFloat(b.dataset.price) : parseFloat(b.dataset.price) - parseFloat(a.dataset.price));
+        let visible = 0;
+        for (const row of rows) {
+          const match = activeFilter === "all" || row.dataset.category === activeFilter;
+          row.hidden = !match;
+          if (match) visible += 1;
+          tbody.appendChild(row);
+        }
+        status.textContent = "Showing " + visible + " offering" + (visible === 1 ? "" : "s") + ".";
+      }
+      for (const btn of filterBtns) {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter;
+          for (const b of filterBtns) b.setAttribute("aria-pressed", String(b === btn));
+          render();
+        });
+      }
+      sortBtn.addEventListener("click", () => {
+        sortDir = sortDir === "asc" ? "desc" : "asc";
+        sortBtn.dataset.sort = sortDir;
+        sortBtn.setAttribute("aria-pressed", String(sortDir === "desc"));
+        sortBtn.textContent = sortDir === "asc" ? "Sort: CAD Low → High" : "Sort: CAD High → Low";
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>

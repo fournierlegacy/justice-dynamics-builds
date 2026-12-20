@@ -1,0 +1,81 @@
+{
+  "status": "DRAFT_ONLY_DO_NOT_RUN_WITHOUT_OWNER_APPROVAL",
+  "store": {
+    "name": "Justice Dynamics",
+    "domain": "justicedynamics.ca",
+    "myshopifyDomain": "uma1df-10.myshopify.com",
+    "currencyCode": "CAD"
+  },
+  "generatedDate": "2026-12-20",
+  "operationCount": 4,
+  "operations": [
+    {
+      "handle": "justice-dynamics-fiction-to-fact-workbook",
+      "title": "Justice Dynamics Fiction-to-Fact Workbook v2.1",
+      "mutation": "mutation PlumbLineSkuPatch($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {\n  productVariantsBulkUpdate(productId: $productId, variants: $variants) {\n    product {\n      id\n      handle\n      title\n    }\n    productVariants {\n      id\n      sku\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+      "variables": {
+        "productId": "gid://shopify/Product/15405271744567",
+        "variants": [
+          {
+            "id": "gid://shopify/ProductVariant/67609941540919",
+            "inventoryItem": {
+              "sku": "JD-FFW-21",
+              "requiresShipping": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "handle": "justice-origins-creator-add-on",
+      "title": "Justice Origins Creator Add-On v2.2",
+      "mutation": "mutation PlumbLineSkuPatch($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {\n  productVariantsBulkUpdate(productId: $productId, variants: $variants) {\n    product {\n      id\n      handle\n      title\n    }\n    productVariants {\n      id\n      sku\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+      "variables": {
+        "productId": "gid://shopify/Product/15405272072247",
+        "variants": [
+          {
+            "id": "gid://shopify/ProductVariant/67609941966903",
+            "inventoryItem": {
+              "sku": "JD-JOC-22",
+              "requiresShipping": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "handle": "justice-dynamics-ai-command-pack",
+      "title": "Justice Dynamics AI Command Pack v2.1",
+      "mutation": "mutation PlumbLineSkuPatch($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {\n  productVariantsBulkUpdate(productId: $productId, variants: $variants) {\n    product {\n      id\n      handle\n      title\n    }\n    productVariants {\n      id\n      sku\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+      "variables": {
+        "productId": "gid://shopify/Product/15405271679031",
+        "variants": [
+          {
+            "id": "gid://shopify/ProductVariant/67609941442615",
+            "inventoryItem": {
+              "sku": "JD-ACP-21",
+              "requiresShipping": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "handle": "justice-dynamics-future-engine-v1",
+      "title": "Justice Dynamics Future Engine v1.2 \u2014 Local Research Prototype",
+      "mutation": "mutation PlumbLineSkuPatch($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {\n  productVariantsBulkUpdate(productId: $productId, variants: $variants) {\n    product {\n      id\n      handle\n      title\n    }\n    productVariants {\n      id\n      sku\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+      "variables": {
+        "productId": "gid://shopify/Product/15405272236087",
+        "variants": [
+          {
+            "id": "gid://shopify/ProductVariant/67609942229047",
+            "inventoryItem": {
+              "sku": "JD-FE-12",
+              "requiresShipping": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

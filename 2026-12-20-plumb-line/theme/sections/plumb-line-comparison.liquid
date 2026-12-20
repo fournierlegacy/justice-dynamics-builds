@@ -1,0 +1,270 @@
+<section
+  class="plumb-line"
+  data-section-id="{{ section.id }}"
+  style="--pl-bg: {{ section.settings.background_color }}; --pl-surface: {{ section.settings.surface_color }}; --pl-text: {{ section.settings.text_color }}; --pl-accent: {{ section.settings.accent_color }};"
+>
+  <div class="plumb-line__inner">
+    {% if section.settings.eyebrow != blank %}
+      <p class="plumb-line__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {% endif %}
+    <h2 class="plumb-line__heading">{{ section.settings.heading | escape }}</h2>
+    {% if section.settings.subheading != blank %}
+      <p class="plumb-line__subheading">{{ section.settings.subheading | escape }}</p>
+    {% endif %}
+
+    <div class="plumb-line__controls">
+      <div class="plumb-line__filters" role="group" aria-label="Filter offerings by category">
+        <button type="button" class="plumb-line__btn" data-pl-filter="all" aria-pressed="true">
+          All Offerings ({{ section.blocks.size }})
+        </button>
+        <button type="button" class="plumb-line__btn" data-pl-filter="digital" aria-pressed="false">
+          Digital Kits
+        </button>
+        <button type="button" class="plumb-line__btn" data-pl-filter="service" aria-pressed="false">
+          Human Services
+        </button>
+      </div>
+      <button type="button" class="plumb-line__btn" data-pl-sort="asc" aria-pressed="false">
+        Sort: Price Low → High
+      </button>
+    </div>
+
+    <p class="plumb-line__status" data-pl-status aria-live="polite">
+      Showing {{ section.blocks.size }} offerings.
+    </p>
+
+    {% if section.blocks.size > 0 %}
+      <div class="plumb-line__table-wrap">
+        <table class="plumb-line__table">
+          <thead>
+            <tr>
+              <th scope="col">Offering</th>
+              <th scope="col">Price</th>
+              <th scope="col">Best For</th>
+              <th scope="col">Delivery &amp; Status</th>
+              <th scope="col">Time to Value</th>
+              {% if section.settings.show_sku_column %}
+                <th scope="col">SKU</th>
+              {% endif %}
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody data-pl-tbody>
+            {% for block in section.blocks %}
+              {% liquid
+                assign item_product = block.settings.product
+                assign item_title = block.settings.fallback_title
+                assign item_url = block.settings.fallback_url
+                assign item_price_cents = 0
+                assign item_price_display = block.settings.fallback_price
+                assign item_sku = block.settings.fallback_sku
+
+                if item_product != blank
+                  assign item_title = item_product.title
+                  assign item_url = item_product.url
+                  assign item_price_cents = item_product.price
+                  assign item_price_display = item_product.price | money_with_currency
+                  assign first_variant = item_product.selected_or_first_available_variant
+                  if first_variant.sku != blank
+                    assign item_sku = first_variant.sku
+                  endif
+                endif
+              %}
+              <tr
+                class="plumb-line__row"
+                data-pl-row
+                data-category="{{ block.settings.category | escape }}"
+                data-price="{{ item_price_cents }}"
+                {{ block.shopify_attributes }}
+              >
+                <td data-label="Offering">
+                  <span class="plumb-line__cat">
+                    {% if block.settings.category == 'service' %}Human Service{% else %}Digital Kit{% endif %}
+                  </span>
+                  {% if item_url != blank %}
+                    <a class="plumb-line__title" href="{{ item_url }}">{{ item_title | escape }}</a>
+                  {% else %}
+                    <span class="plumb-line__title">{{ item_title | escape }}</span>
+                  {% endif %}
+                  {% if block.settings.edition != blank %}
+                    <span class="plumb-line__edition">{{ block.settings.edition | escape }}</span>
+                  {% endif %}
+                </td>
+                <td data-label="Price" class="plumb-line__price">{{ item_price_display | escape }}</td>
+                <td data-label="Best For">{{ block.settings.best_for | escape }}</td>
+                <td data-label="Delivery &amp; Status">
+                  <span class="plumb-line__badge">{{ block.settings.delivery_status | escape }}</span>
+                </td>
+                <td data-label="Time to Value">{{ block.settings.time_to_value | escape }}</td>
+                {% if section.settings.show_sku_column %}
+                  <td data-label="SKU">
+                    <code class="plumb-line__sku">{{ item_sku | default: 'Pending' | escape }}</code>
+                  </td>
+                {% endif %}
+                <td data-label="Action">
+                  {% if item_url != blank %}
+                    <a class="plumb-line__cta" href="{{ item_url }}">{{ section.settings.cta_label | escape }}</a>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="plumb-line__empty">Add Offering blocks in the Theme Editor to populate the comparison matrix.</p>
+    {% endif %}
+  </div>
+
+  {% if section.settings.enable_schema_org and section.blocks.size > 0 %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": {{ section.settings.heading | json }},
+        "numberOfItems": {{ section.blocks.size }},
+        "itemListElement": [
+          {% for block in section.blocks %}
+            {% assign ld_product = block.settings.product %}
+            {
+              "@type": "ListItem",
+              "position": {{ forloop.index }},
+              "name": {% if ld_product != blank %}{{ ld_product.title | json }}{% else %}{{ block.settings.fallback_title | json }}{% endif %},
+              "url": {% if ld_product != blank %}{{ shop.url | append: ld_product.url | json }}{% else %}{{ block.settings.fallback_url | json }}{% endif %}
+            }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
+      }
+    </script>
+  {% endif %}
+</section>
+
+{% stylesheet %}
+  .plumb-line { background: var(--pl-bg, #0b1220); color: var(--pl-text, #eef4ff); padding: 3rem 1.25rem; }
+  .plumb-line__inner { max-width: 1180px; margin: 0 auto; }
+  .plumb-line__eyebrow { color: var(--pl-accent, #4da3ff); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; font-weight: 700; margin: 0 0 0.5rem; }
+  .plumb-line__heading { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.2; }
+  .plumb-line__subheading { opacity: 0.82; margin: 0 0 1.5rem; max-width: 68ch; }
+  .plumb-line__controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .plumb-line__filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .plumb-line__btn { background: var(--pl-surface, #111c33); color: var(--pl-text, #eef4ff); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 0.5rem 0.9rem; font-size: 0.88rem; cursor: pointer; }
+  .plumb-line__btn[aria-pressed="true"] { background: var(--pl-accent, #4da3ff); color: #06101f; border-color: var(--pl-accent, #4da3ff); font-weight: 700; }
+  .plumb-line__status { opacity: 0.78; font-size: 0.88rem; margin: 0 0 0.75rem; }
+  .plumb-line__table-wrap { overflow-x: auto; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; background: var(--pl-surface, #111c33); }
+  .plumb-line__table { width: 100%; border-collapse: collapse; min-width: 780px; }
+  .plumb-line__table th, .plumb-line__table td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1); vertical-align: top; }
+  .plumb-line__table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; background: rgba(255, 255, 255, 0.03); }
+  .plumb-line__table tr:last-child td { border-bottom: 0; }
+  .plumb-line__cat { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pl-accent, #4da3ff); margin-bottom: 0.2rem; }
+  .plumb-line__title { display: block; color: inherit; font-weight: 700; text-decoration: none; }
+  .plumb-line__title:hover { text-decoration: underline; }
+  .plumb-line__edition { display: block; opacity: 0.72; font-size: 0.82rem; margin-top: 0.15rem; }
+  .plumb-line__price { font-weight: 700; white-space: nowrap; }
+  .plumb-line__badge { display: inline-block; background: rgba(77, 163, 255, 0.14); border: 1px solid rgba(77, 163, 255, 0.35); border-radius: 8px; padding: 0.25rem 0.5rem; font-size: 0.82rem; }
+  .plumb-line__sku { font-size: 0.82rem; opacity: 0.8; }
+  .plumb-line__cta { display: inline-block; background: var(--pl-accent, #4da3ff); color: #06101f; font-weight: 700; text-decoration: none; padding: 0.5rem 0.8rem; border-radius: 8px; white-space: nowrap; font-size: 0.85rem; }
+  .plumb-line__row[hidden] { display: none; }
+  @media (max-width: 749px) {
+    .plumb-line__table { min-width: 0; }
+    .plumb-line__table thead { display: none; }
+    .plumb-line__row { display: block; padding: 0.75rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+    .plumb-line__table td { display: block; padding: 0.35rem 0; border-bottom: 0; }
+    .plumb-line__table td::before { content: attr(data-label) ": "; font-weight: 700; opacity: 0.72; font-size: 0.8rem; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  document.querySelectorAll('.plumb-line[data-section-id]').forEach((root) => {
+    const tbody = root.querySelector('[data-pl-tbody]');
+    const status = root.querySelector('[data-pl-status]');
+    const filterBtns = Array.from(root.querySelectorAll('[data-pl-filter]'));
+    const sortBtn = root.querySelector('[data-pl-sort]');
+    if (!tbody || !status || !sortBtn) return;
+
+    let activeFilter = 'all';
+    let sortDir = 'asc';
+
+    const render = () => {
+      const rows = Array.from(tbody.querySelectorAll('[data-pl-row]'));
+      rows.sort((a, b) => {
+        const pa = parseInt(a.dataset.price || '0', 10);
+        const pb = parseInt(b.dataset.price || '0', 10);
+        return sortDir === 'asc' ? pa - pb : pb - pa;
+      });
+      let visible = 0;
+      rows.forEach((row) => {
+        const match = activeFilter === 'all' || row.dataset.category === activeFilter;
+        row.hidden = !match;
+        if (match) visible += 1;
+        tbody.appendChild(row);
+      });
+      status.textContent = 'Showing ' + visible + ' offering' + (visible === 1 ? '' : 's') + '.';
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.plFilter || 'all';
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        render();
+      });
+    });
+
+    sortBtn.addEventListener('click', () => {
+      sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      sortBtn.dataset.plSort = sortDir;
+      sortBtn.setAttribute('aria-pressed', String(sortDir === 'desc'));
+      sortBtn.textContent = sortDir === 'asc' ? 'Sort: Price Low → High' : 'Sort: Price High → Low';
+      render();
+    });
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "The Plumb Line Matrix",
+  "tag": "div",
+  "class": "section-plumb-line",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Justice Dynamics · The Plumb Line" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Compare Every Live Offering Side by Side" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Every live digital kit and human-delivered service measured against the same straight standard: live CAD price, edition, honest delivery status, and SKU." },
+    { "type": "text", "id": "cta_label", "label": "Row button label", "default": "View Details" },
+    { "type": "checkbox", "id": "show_sku_column", "label": "Show SKU column", "default": true },
+    { "type": "checkbox", "id": "enable_schema_org", "label": "Output JSON-LD ItemList structured data", "default": true },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#0b1220" },
+    { "type": "color", "id": "surface_color", "label": "Table surface color", "default": "#111c33" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#eef4ff" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#4da3ff" }
+  ],
+  "blocks": [
+    {
+      "type": "offering",
+      "name": "Offering row",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Shopify product" },
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Category",
+          "options": [
+            { "value": "digital", "label": "Digital Kit" },
+            { "value": "service", "label": "Human Service" }
+          ],
+          "default": "digital"
+        },
+        { "type": "text", "id": "edition", "label": "Edition / Format", "default": "Digital Workbook" },
+        { "type": "text", "id": "best_for", "label": "Best for", "default": "Builders turning raw ideas into repeatable workflows" },
+        { "type": "text", "id": "delivery_status", "label": "Delivery & verification status", "default": "Digital download (preview — delivery verification pending)" },
+        { "type": "text", "id": "time_to_value", "label": "Time to value", "default": "60–90 min self-guided" },
+        { "type": "text", "id": "fallback_title", "label": "Fallback title (if no product linked)", "default": "Justice Dynamics Offering" },
+        { "type": "text", "id": "fallback_price", "label": "Fallback price text", "default": "CA$49.00" },
+        { "type": "text", "id": "fallback_sku", "label": "Fallback SKU", "default": "Pending" },
+        { "type": "url", "id": "fallback_url", "label": "Fallback URL" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "The Plumb Line Matrix" }
+  ]
+}
+{% endschema %}

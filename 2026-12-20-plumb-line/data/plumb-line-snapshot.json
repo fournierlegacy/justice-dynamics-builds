@@ -1,0 +1,292 @@
+{
+  "capturedAt": "2026-12-20T10:15:00-05:00",
+  "timezone": "America/Toronto",
+  "store": {
+    "name": "Justice Dynamics",
+    "domain": "justicedynamics.ca",
+    "myshopifyDomain": "uma1df-10.myshopify.com",
+    "currencyCode": "CAD"
+  },
+  "activeProducts": [
+    {
+      "id": "gid://shopify/Product/15405271679031",
+      "handle": "justice-dynamics-ai-command-pack",
+      "title": "Justice Dynamics AI Command Pack v2.1",
+      "productType": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "tags": [
+        "AI Command",
+        "Automation",
+        "Digital Product",
+        "Justice Dynamics",
+        "Prompts",
+        "Systems & AI"
+      ],
+      "descriptionHtml": "<p><strong>Informational resource preview.</strong> JusticeDynamics.ca is an information and support site, not a direct purchase route. A candidate file is recorded for this listing; buyer receipt and download delivery have not been verified. The descriptions below explain the intended resource scope, not confirmed availability. <a href=\"/pages/contact\">Contact Justice Dynamics for information.</a></p><p><strong>Format:</strong> planned digital ZIP format; delivery under review.</p>\n<p>Turn repeat work into clear, reviewable AI tasks with 17 reusable commands and three practical templates.</p>\n<ul>\n<li>20-page PDF guide with a command index, full prompts, review guidance and a fictional workflow example.</li>\n<li>The same 17 commands as editable Markdown and JSON, covering research, planning, building, evidence checks and handoffs.</li>\n<li>Source-register CSV, handoff template and approval checklist.</li>\n</ul>\n<p>This is a prompt and template collection. AI accounts, subscriptions, connected agents and integrations are not included. Prompts require your own inputs and review; they do not guarantee accuracy or results. Package edition: v2.1.</p>\n<p>Single-buyer licence for personal or internal business use. Do not resell or redistribute the package.</p>\n<p>Described package contains 10 files, including starting instructions, licence, edition notes and integrity hashes. PDF, text, CSV and JSON files can be opened with compatible readers and editors.</p>\n<p>Support: justicedynamicsglobal@gmail.com</p>\n<p>Separate external listing for reference; verify its edition and delivery there: <a href=\"https://payhip.com/b/UsyTA\">AI Command Pack on Payhip</a></p>",
+      "seo": {
+        "title": "AI Command Pack | Justice Dynamics",
+        "description": "Portable AI operating prompts for research, reasoning, execution, verification, and handoff across multiple AI workspaces."
+      },
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/67609941442615",
+          "title": "Default Title",
+          "sku": "",
+          "price": "79.00",
+          "requiresShipping": false
+        }
+      ],
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "AI Command Pack | Justice Dynamics"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "Portable AI operating prompts for research, reasoning, execution, verification, and handoff across multiple AI workspaces."
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/15405271744567",
+      "handle": "justice-dynamics-fiction-to-fact-workbook",
+      "title": "Justice Dynamics Fiction-to-Fact Workbook v2.1",
+      "productType": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "tags": [
+        "Digital Product",
+        "Fiction-to-Fact",
+        "Future Lab",
+        "Innovation",
+        "Justice Dynamics",
+        "Workbook"
+      ],
+      "descriptionHtml": "<p><strong>Informational resource preview.</strong> JusticeDynamics.ca is an information and support site, not a direct purchase route. A candidate file is recorded for this listing; buyer receipt and download delivery have not been verified. The descriptions below explain the intended resource scope, not confirmed availability. <a href=\"/pages/contact\">Contact Justice Dynamics for information.</a></p><p><strong>Format:</strong> planned digital ZIP format; delivery under review.</p>\n<p>Use fiction as a starting point for evidence-based questions, small experiments and clearer project decisions.</p>\n<ul>\n<li>Original 10-page v2 PDF with six worksheets: three forward explorations, a reverse exercise, a finish filter and a monthly review.</li>\n<li>Catalog of 100 fiction/foresight title references with short themes and commentary; the referenced works are not included.</li>\n<li>Editable extraction and reverse-path CSV templates, plus JSON field and routing definitions.</li>\n</ul>\n<p>Blank template fields and citation markers are for you to complete. Fiction is a research prompt, not scientific evidence or a proven product opportunity. Package v2.1 includes the v2 workbook with updated setup instructions and packaging. No AI service or account is included.</p>\n<p>Single-buyer licence for personal or internal business use. Do not resell or redistribute the package.</p>\n<p>Described package contains 9 files, including starting instructions, licence, edition notes and integrity hashes. PDF, text, CSV and JSON files can be opened with compatible readers and editors.</p>\n<p>Support: justicedynamicsglobal@gmail.com</p>\n<p>Separate external listing for reference; verify its edition and delivery there: <a href=\"https://payhip.com/b/e1V6S\">Fiction-to-Fact Workbook on Payhip</a></p>",
+      "seo": {
+        "title": "Fiction-to-Fact Workbook | Justice Dynamics",
+        "description": "Turn stories, media, and emerging technology into real principles, research questions, testable projects, and evidence-linked opportunities."
+      },
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/67609941540919",
+          "title": "Default Title",
+          "sku": "",
+          "price": "39.00",
+          "requiresShipping": false
+        }
+      ],
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "Fiction-to-Fact Workbook | Justice Dynamics"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "Turn stories, media, and emerging technology into real principles, research questions, testable projects, and evidence-linked opportunities."
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/15405271875639",
+      "handle": "justice-dynamics-project-launch-kit",
+      "title": "Justice Dynamics Project Launch Kit — Workbook Edition v2.0.1",
+      "productType": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "tags": [
+        "Digital Product",
+        "Execution",
+        "Justice Dynamics",
+        "Launch Kit",
+        "Project Management",
+        "Systems & AI"
+      ],
+      "descriptionHtml": "<p><strong>Buy on our main store:</strong> <a href=\"https://justice-dynamics.com/products/justice-dynamics-project-launch-kit-workbook-edition\">Project Launch Kit — Workbook Edition on justice-dynamics.com</a></p><p><strong>Informational resource preview.</strong> JusticeDynamics.ca is an information and support site, not a direct purchase route. A candidate file is recorded for this listing; buyer receipt and download delivery have not been verified. The descriptions below explain the intended resource scope, not confirmed availability. <a href=\"/pages/contact\">Contact Justice Dynamics for information.</a></p><p>Workbook edition v2.0.1 · planned digital ZIP format; delivery under review.</p>\n<p>Turn one project idea into a plan you can review and finish. Use the Quick Start guide and editable tracker to define the outcome, assign milestones, record risks and decisions, and keep evidence with the work.</p>\n<h3>Described package contents</h3>\n<ul>\n<li>One-page Quick Start guide in editable Word format (DOCX).</li>\n<li>Excel tracker (XLSX) with eight tabs: Overview, Charter, Milestones, Risks, Decisions, Weekly, Evidence and Example.</li>\n<li>Four core CSV templates: Milestones, Risks, Decisions and Weekly.</li>\n<li>Two additional CSV templates: Charter and Evidence.</li>\n<li>Six-page illustrated Quick Start PDF and a two-page project record and commercialization checklist.</li>\n<li>Setup instructions, single-buyer licence and file checksum manifest.</li>\n</ul>\n<h3>Before you start</h3>\n<p>Extract the ZIP and open the files in compatible document, spreadsheet and PDF software. The CSV templates are independent and do not sync with the tracker. Enter the Overview project details manually; dashboard counts cover the first 100 data rows. The example records are fictional.</p>\n<p>This is a self-guided planning resource. Custom consulting, hosted software, automated integrations and guaranteed project outcomes are not included.</p>\n<p>Single-buyer licence for personal or internal business use. Do not resell or redistribute. © Justice Dynamics.</p>\n<p>Support: justicedynamicsglobal@gmail.com</p>\n<p>Separate external listing for reference; verify its edition and delivery there: <a href=\"https://payhip.com/b/KkJFV\">Project Launch Kit on Payhip</a></p>",
+      "seo": {
+        "title": "Project Launch Kit: Workbook & Templates | Justice Dynamics",
+        "description": "Plan one project with a six-page guide, an editable XLSX workbook and six CSV templates for milestones, risks, decisions, weekly status and evidence."
+      },
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/67609941671991",
+          "title": "Default Title",
+          "sku": "JD-PLK-13",
+          "price": "49.00",
+          "requiresShipping": false
+        }
+      ],
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "Project Launch Kit: Workbook & Templates | Justice Dynamics"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "Plan one project with a six-page guide, an editable XLSX workbook and six CSV templates for milestones, risks, decisions, weekly status and evidence."
+        },
+        {
+          "namespace": "shopify",
+          "key": "compatible-software-platform",
+          "type": "list.metaobject_reference",
+          "value": "[\"gid://shopify/Metaobject/633215483959\"]"
+        },
+        {
+          "namespace": "shopify",
+          "key": "file-format-type",
+          "type": "list.metaobject_reference",
+          "value": "[\"gid://shopify/Metaobject/633215549495\",\"gid://shopify/Metaobject/633215582263\",\"gid://shopify/Metaobject/633215615031\"]"
+        },
+        {
+          "namespace": "shopify",
+          "key": "software-features",
+          "type": "list.metaobject_reference",
+          "value": "[\"gid://shopify/Metaobject/633215746103\",\"gid://shopify/Metaobject/633215778871\"]"
+        },
+        {
+          "namespace": "shopify",
+          "key": "template-type",
+          "type": "list.metaobject_reference",
+          "value": "[\"gid://shopify/Metaobject/633215877175\"]"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/15405272072247",
+      "handle": "justice-origins-creator-add-on",
+      "title": "Justice Origins Creator Add-On v2.2",
+      "productType": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "tags": [
+        "Creator Tools",
+        "Digital Product",
+        "Game Creation",
+        "Justice Dynamics",
+        "Justice Origins",
+        "Worldbuilding"
+      ],
+      "descriptionHtml": "<p><strong>Informational resource preview.</strong> JusticeDynamics.ca is an information and support site, not a direct purchase route. A candidate file is recorded for this listing; buyer receipt and download delivery have not been verified. The descriptions below explain the intended resource scope, not confirmed availability. <a href=\"/pages/contact\">Contact Justice Dynamics for information.</a></p><p><strong>Format:</strong> planned digital ZIP format; delivery under review.</p>\n<p>Plan an original game concept using design exercises, structured templates and idea prompts, with a verified local generator example.</p>\n<ul>\n<li>Original 11-page design guide, six CSV templates, 137 idea prompts and a JSON canon schema.</li>\n<li>Godot 4 source with a minimal project and verification script: 4,620 unique generated combinations, 36 rare combinations and a complete local JSON export.</li>\n<li>Explicit errors for invalid or unavailable destinations; existing export files are not overwritten.</li>\n</ul>\n<p>Edition v2.2 passed 17 headless checks in official Godot 4.7.2 on Windows. The free Godot engine is obtained separately. This is a design kit with a source-code example, not a playable game or asset library. There is no Drive integration. Graphical gameplay, other platforms and other engine versions were not tested.</p>\n<p>Single-buyer use for personal or internal original projects; no resale or redistribution. Justice Origins names, characters and world remain Justice Dynamics property and may not be published or sold as your own.</p>\n<p>Described package contains 18 files. Extract the ZIP. Open the guide in a PDF reader, edit the templates in compatible text or spreadsheet software, and use Godot 4.7.2 for the tested source example. The Godot engine is not bundled.</p>\n<p>Support: justicedynamicsglobal@gmail.com</p>\n<p>Separate external listing for reference; verify its edition and delivery there: <a href=\"https://payhip.com/b/cDH6v\">Justice Origins Creator Add-On on Payhip</a></p>",
+      "seo": {
+        "title": "Justice Origins Creator Add-On | Justice Dynamics",
+        "description": "Worldbuilding, game-system, character, faction, quest, progression, and creator tools for building coherent Justice Origins prototypes."
+      },
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/67609941966903",
+          "title": "Default Title",
+          "sku": "",
+          "price": "59.00",
+          "requiresShipping": false
+        }
+      ],
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "Justice Origins Creator Add-On | Justice Dynamics"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "Worldbuilding, game-system, character, faction, quest, progression, and creator tools for building coherent Justice Origins prototypes."
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/15405272236087",
+      "handle": "justice-dynamics-future-engine-v1",
+      "title": "Justice Dynamics Future Engine v1.2 — Local Research Prototype",
+      "productType": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "tags": [
+        "Digital Product",
+        "Future Engine",
+        "Future Lab",
+        "Justice Dynamics",
+        "Open Futures",
+        "Technology Radar"
+      ],
+      "descriptionHtml": "<p><strong>Informational resource preview.</strong> JusticeDynamics.ca is an information and support site, not a direct purchase route. A candidate file is recorded for this listing; buyer receipt and download delivery have not been verified. The descriptions below explain the intended resource scope, not confirmed availability. <a href=\"/pages/contact\">Contact Justice Dynamics for information.</a></p><p><strong>Format:</strong> planned digital ZIP format; delivery under review.</p>\n<p>Explore a local HTML research prototype with historical sample data, design specifications and reusable prompts.</p>\n<ul>\n<li>Self-contained dashboard with filtering, a 100-title reference catalog, example product/partner tables and browser-local notes.</li>\n<li>Complete loaded-note JSON export, validated backup import (10 MiB limit), and recovery controls for unreadable or unavailable storage.</li>\n<li>Historical 2026-10-10 data: 13 technology records, 100 title references, six proposed product tracks and 12 partner-research suggestions; eight design specs and four prompts.</li>\n</ul>\n<p>Edition v1.2 passed 20 synthetic checks in Microsoft Edge 158 on Windows, including a 251-note backup round trip. This is a local research prototype, not hosted software or current purchasing advice. No sign-in, automatic sync, connected AI, payments, partnerships or customer results are included. Browser behavior outside the tested setup is not verified. Third-party links open only when clicked.</p>\n<p>Single-buyer licence for personal or internal business use. Do not resell or redistribute.</p>\n<p>Described package contains 31 files. Extract the ZIP and open the included dashboard HTML in a compatible desktop browser. Keep exported backups of your notes; browser storage is local to your browser and device. Source data, prompts and specifications can be opened in compatible text or spreadsheet software.</p>\n<p>Support: justicedynamicsglobal@gmail.com</p>\n<p>Separate external listing for reference; verify its edition and delivery there: <a href=\"https://payhip.com/b/SR0xP\">Future Engine on Payhip</a></p>",
+      "seo": {
+        "title": "Future Engine v1.2 — Local Research Prototype | Justice Dynamics",
+        "description": "Explore the local Future Engine v1.2 prototype with historical sample data, reusable prompts and browser-local notes with JSON backup export and import."
+      },
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/67609942229047",
+          "title": "Default Title",
+          "sku": "",
+          "price": "99.00",
+          "requiresShipping": false
+        }
+      ],
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "Future Engine v1.2 — Local Research Prototype | Justice Dynamics"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "Explore the local Future Engine v1.2 prototype with historical sample data, reusable prompts and browser-local notes with JSON backup export and import."
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/15409940824119",
+      "handle": "justice-dynamics-workflow-diagnostic-one-workflow",
+      "title": "One-Workflow Diagnostic: CA$250 Business Process Review",
+      "productType": "Business Workflow Audit",
+      "vendor": "Justice Dynamics",
+      "tags": [
+        "Automation",
+        "Justice Dynamics",
+        "Service",
+        "Workflow Diagnostic"
+      ],
+      "descriptionHtml": "<h2>Justice Dynamics Workflow Diagnostic</h2><p><strong>Information and support preview:</strong> this is a description of a human-delivered, one-workflow business process review. Any ordering takes place on the separate commercial storefront, not JusticeDynamics.ca.</p><p>Review one specific workflow using authorized information, receive a current-state process map, up to three prioritized recommendations, two automation candidates and a small test/handoff plan. Implementation, ongoing management, outreach and guaranteed outcomes are not included.</p><p>Delivery timing, language, geographic availability and scope are confirmed through the commercial offer or contact channel before work begins. Do not send passwords, payment details or sensitive staff/customer data in an enquiry.</p><p><a href=\"https://justice-dynamics.com/products/justice-dynamics-workflow-diagnostic-one-workflow\">View the commercial CA$250 offer details</a> · <a href=\"/pages/workflow-studio\">Prepare a free workflow brief</a> · <a href=\"/pages/intake-follow-up\">Use the free quote-follow-up tracker</a>.</p>",
+      "seo": {
+        "title": "Quote Follow-Up & Workflow Diagnostic | CA$250 | Justice Dynamics",
+        "description": "Where do quotes get stuck? CA$250 human-delivered assessment: process map, up to 3 priorities, 2 automation candidates and a test plan. No CRM build."
+      },
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/67637393031223",
+          "title": "One Workflow Review",
+          "sku": "JD-WD-ONE-250",
+          "price": "250.00",
+          "requiresShipping": false
+        }
+      ],
+      "metafields": [
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "Where do quotes get stuck? CA$250 human-delivered assessment: process map, up to 3 priorities, 2 automation candidates and a test plan. No CRM build."
+        },
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "Quote Follow-Up & Workflow Diagnostic | CA$250 | Justice Dynamics"
+        }
+      ]
+    }
+  ]
+}
