@@ -1,0 +1,36 @@
+{
+  "status": "DRAFT_ONLY_NOT_EXECUTED",
+  "store": "Justice Dynamics (justicedynamics.ca, uma1df-10.myshopify.com)",
+  "note": "Requires Tyrael explicit approval in chat before execution via Shopify Admin GraphQL.",
+  "mutation": "mutation CreateServiceMetafieldDefinition($definition: MetafieldDefinitionInput!) {\n  metafieldDefinitionCreate(definition: $definition) {\n    createdDefinition {\n      id\n      name\n      namespace\n      key\n      type { name }\n      ownerType\n    }\n    userErrors {\n      field\n      message\n      code\n    }\n  }\n}",
+  "operations": [
+    {
+      "label": "Create justice_dynamics.diagnostic_turnaround on PRODUCT",
+      "variables": {
+        "definition": {
+          "name": "Diagnostic turnaround",
+          "namespace": "justice_dynamics",
+          "key": "diagnostic_turnaround",
+          "description": "Honest human-delivery turnaround window shown on service product pages (e.g. 5 business days).",
+          "type": "single_line_text_field",
+          "ownerType": "PRODUCT",
+          "pin": true
+        }
+      }
+    },
+    {
+      "label": "Create justice_dynamics.deliverable_summary on PRODUCT",
+      "variables": {
+        "definition": {
+          "name": "Deliverable summary",
+          "namespace": "justice_dynamics",
+          "key": "deliverable_summary",
+          "description": "Concise bullet summary of what is included and excluded in a service or diagnostic.",
+          "type": "multi_line_text_field",
+          "ownerType": "PRODUCT",
+          "pin": true
+        }
+      }
+    }
+  ]
+}

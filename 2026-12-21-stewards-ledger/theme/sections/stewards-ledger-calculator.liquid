@@ -1,0 +1,552 @@
+{%- liquid
+  assign target_product = section.settings.diagnostic_product
+  assign price_cents = section.settings.fallback_price_cad | times: 100
+  assign product_title = section.settings.fallback_product_title
+  assign product_url = section.settings.fallback_product_url
+  if target_product != blank
+    assign price_cents = target_product.price
+    assign product_title = target_product.title
+    assign product_url = target_product.url
+  endif
+  assign price_dollars = price_cents | divided_by: 100.0
+-%}
+
+<section
+  id="stewards-ledger-{{ section.id }}"
+  class="sl-calc"
+  style="--sl-accent: {{ section.settings.accent_color }}; --sl-surface: {{ section.settings.surface_color }}; --sl-ink: {{ section.settings.text_color }};"
+  data-stewards-ledger
+  data-diagnostic-price="{{ price_dollars }}"
+  data-currency="{{ cart.currency.iso_code | default: shop.currency }}"
+>
+  <div class="sl-calc__inner">
+    <header class="sl-calc__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="sl-calc__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="sl-calc__heading">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.subheading != blank -%}
+        <p class="sl-calc__sub">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </header>
+
+    <div class="sl-calc__grid">
+      <div class="sl-calc__controls" role="group" aria-label="Workflow bottleneck inputs">
+        <div class="sl-field">
+          <div class="sl-field__row">
+            <label class="sl-field__label" for="sl-hours-{{ section.id }}">Hours lost per person, per week</label>
+            <output class="sl-field__val" for="sl-hours-{{ section.id }}" data-out-hours>{{ section.settings.default_hours }} hrs/wk</output>
+          </div>
+          <input
+            id="sl-hours-{{ section.id }}"
+            class="sl-range"
+            type="range"
+            min="1"
+            max="20"
+            step="0.5"
+            value="{{ section.settings.default_hours }}"
+            data-input-hours
+          >
+          <p class="sl-field__hint">Manual copy-pasting, chasing quotes, re-keying orders, or hunting for files in one workflow.</p>
+        </div>
+
+        <div class="sl-field">
+          <div class="sl-field__row">
+            <label class="sl-field__label" for="sl-people-{{ section.id }}">Team members touched by this workflow</label>
+            <output class="sl-field__val" for="sl-people-{{ section.id }}" data-out-people>{{ section.settings.default_people }} people</output>
+          </div>
+          <input
+            id="sl-people-{{ section.id }}"
+            class="sl-range"
+            type="range"
+            min="1"
+            max="15"
+            step="1"
+            value="{{ section.settings.default_people }}"
+            data-input-people
+          >
+          <p class="sl-field__hint">Include anyone who hands off, reviews, or fixes mistakes in the bottleneck.</p>
+        </div>
+
+        <div class="sl-field">
+          <div class="sl-field__row">
+            <label class="sl-field__label" for="sl-rate-{{ section.id }}">Loaded hourly cost ({{ cart.currency.iso_code | default: shop.currency }})</label>
+            <output class="sl-field__val" for="sl-rate-{{ section.id }}" data-out-rate>CA${{ section.settings.default_rate }}/hr</output>
+          </div>
+          <input
+            id="sl-rate-{{ section.id }}"
+            class="sl-range"
+            type="range"
+            min="25"
+            max="200"
+            step="5"
+            value="{{ section.settings.default_rate }}"
+            data-input-rate
+          >
+          <p class="sl-field__hint">Use your team's blended hourly rate or your own billable time.</p>
+        </div>
+      </div>
+
+      <div class="sl-calc__results" aria-live="polite" aria-atomic="true">
+        <div class="sl-metric sl-metric--primary">
+          <span class="sl-metric__label">Estimated annual bottleneck cost</span>
+          <strong class="sl-metric__value" data-res-annual>CA$0</strong>
+          <span class="sl-metric__meta" data-res-monthly>CA$0 / month · 0 hrs / year</span>
+        </div>
+
+        <div class="sl-scenarios">
+          <div class="sl-card">
+            <span class="sl-card__badge">Conservative (25% recovered)</span>
+            <strong class="sl-card__num" data-res-save-25>CA$0 / mo</strong>
+            <span class="sl-card__sub" data-res-payback-25>Payback on diagnostic: —</span>
+          </div>
+          <div class="sl-card">
+            <span class="sl-card__badge">Realistic (50% recovered)</span>
+            <strong class="sl-card__num" data-res-save-50>CA$0 / mo</strong>
+            <span class="sl-card__sub" data-res-payback-50>Payback on diagnostic: —</span>
+          </div>
+        </div>
+
+        <div class="sl-cta">
+          <div class="sl-cta__offer">
+            <span class="sl-cta__title">{{ product_title | escape }}</span>
+            <span class="sl-cta__price">
+              {%- if target_product != blank -%}
+                {{ target_product.price | money }}
+              {%- else -%}
+                CA${{ section.settings.fallback_price_cad }}
+              {%- endif -%}
+            </span>
+          </div>
+          <div class="sl-cta__actions">
+            {%- if product_url != blank -%}
+              <a class="sl-btn sl-btn--primary" href="{{ product_url }}">{{ section.settings.primary_cta_label | escape }}</a>
+            {%- endif -%}
+            {%- if section.settings.secondary_cta_url != blank and section.settings.secondary_cta_label != blank -%}
+              <a class="sl-btn sl-btn--ghost" href="{{ section.settings.secondary_cta_url }}">{{ section.settings.secondary_cta_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <details class="sl-disclosure">
+          <summary class="sl-disclosure__summary">How this estimate works (truth without illusion)</summary>
+          <p class="sl-disclosure__body">{{ section.settings.disclaimer_text | escape }}</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.sl-calc {
+  background: var(--sl-surface, #f8fafc);
+  color: var(--sl-ink, #0f172a);
+  padding: 3rem 1.25rem;
+  font-family: inherit;
+}
+.sl-calc__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.sl-calc__header {
+  max-width: 680px;
+  margin-bottom: 2rem;
+}
+.sl-calc__eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sl-accent, #1d4ed8);
+  margin: 0 0 0.5rem;
+}
+.sl-calc__heading {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+.sl-calc__sub {
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.85;
+  margin: 0;
+}
+.sl-calc__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+@media (min-width: 820px) {
+  .sl-calc__grid {
+    grid-template-columns: 1fr 1.1fr;
+    align-items: start;
+  }
+}
+.sl-calc__controls,
+.sl-calc__results {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.sl-field + .sl-field {
+  margin-top: 1.5rem;
+}
+.sl-field__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.sl-field__label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.sl-field__val {
+  font-weight: 700;
+  color: var(--sl-accent, #1d4ed8);
+  font-variant-numeric: tabular-nums;
+}
+.sl-range {
+  width: 100%;
+  accent-color: var(--sl-accent, #1d4ed8);
+  cursor: pointer;
+}
+.sl-field__hint {
+  font-size: 0.82rem;
+  opacity: 0.72;
+  margin: 0.4rem 0 0;
+  line-height: 1.45;
+}
+.sl-metric--primary {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  margin-bottom: 1.25rem;
+}
+.sl-metric__label {
+  display: block;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.72;
+}
+.sl-metric__value {
+  display: block;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  margin: 0.35rem 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--sl-ink, #0f172a);
+}
+.sl-metric__meta {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+.sl-scenarios {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+@media (min-width: 520px) {
+  .sl-scenarios {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.sl-card {
+  background: var(--sl-surface, #f8fafc);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 10px;
+  padding: 0.95rem 1rem;
+}
+.sl-card__badge {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.78;
+}
+.sl-card__num {
+  display: block;
+  font-size: 1.25rem;
+  margin: 0.25rem 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--sl-accent, #1d4ed8);
+}
+.sl-card__sub {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+.sl-cta {
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+  padding-top: 1.25rem;
+}
+.sl-cta__offer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+.sl-cta__title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.sl-cta__price {
+  font-weight: 700;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+.sl-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.sl-btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 8px;
+  transition: opacity 0.15s ease;
+}
+.sl-btn:hover {
+  opacity: 0.9;
+}
+.sl-btn--primary {
+  background: var(--sl-accent, #1d4ed8);
+  color: #ffffff;
+}
+.sl-btn--ghost {
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  color: var(--sl-ink, #0f172a);
+}
+.sl-disclosure {
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  opacity: 0.82;
+}
+.sl-disclosure__summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.sl-disclosure__body {
+  margin: 0.5rem 0 0;
+  line-height: 1.5;
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  function fmtMoney(amount, currency) {
+    try {
+      return new Intl.NumberFormat('en-CA', {
+        style: 'currency',
+        currency: currency || 'CAD',
+        maximumFractionDigits: 0
+      }).format(amount);
+    } catch (e) {
+      return 'CA$' + Math.round(amount).toLocaleString();
+    }
+  }
+
+  function fmtPayback(cost, weeklySavings) {
+    if (weeklySavings <= 0 || cost <= 0) return 'Payback on diagnostic: —';
+    var days = Math.max(1, Math.ceil((cost / weeklySavings) * 7));
+    if (days <= 14) return 'Est. payback: ~' + days + ' days';
+    var weeks = Math.round((days / 7) * 10) / 10;
+    return 'Est. payback: ~' + weeks + ' weeks';
+  }
+
+  function initCalculator(root) {
+    if (root.dataset.slReady === '1') return;
+    root.dataset.slReady = '1';
+
+    var diagCost = parseFloat(root.dataset.diagnosticPrice || '250') || 250;
+    var currency = root.dataset.currency || 'CAD';
+
+    var inHours = root.querySelector('[data-input-hours]');
+    var inPeople = root.querySelector('[data-input-people]');
+    var inRate = root.querySelector('[data-input-rate]');
+
+    var outHours = root.querySelector('[data-out-hours]');
+    var outPeople = root.querySelector('[data-out-people]');
+    var outRate = root.querySelector('[data-out-rate]');
+
+    var resAnnual = root.querySelector('[data-res-annual]');
+    var resMonthly = root.querySelector('[data-res-monthly]');
+    var resSave25 = root.querySelector('[data-res-save-25]');
+    var resPayback25 = root.querySelector('[data-res-payback-25]');
+    var resSave50 = root.querySelector('[data-res-save-50]');
+    var resPayback50 = root.querySelector('[data-res-payback-50]');
+
+    function update() {
+      var hours = parseFloat(inHours.value) || 0;
+      var people = parseInt(inPeople.value, 10) || 1;
+      var rate = parseFloat(inRate.value) || 0;
+
+      var weeklyHours = hours * people;
+      var annualHours = Math.round(weeklyHours * 52);
+      var weeklyCost = weeklyHours * rate;
+      var monthlyCost = weeklyCost * 4.3333;
+      var annualCost = weeklyCost * 52;
+
+      outHours.textContent = hours + (hours === 1 ? ' hr/wk' : ' hrs/wk');
+      outPeople.textContent = people + (people === 1 ? ' person' : ' people');
+      outRate.textContent = fmtMoney(rate, currency) + '/hr';
+
+      resAnnual.textContent = fmtMoney(annualCost, currency);
+      resMonthly.textContent = fmtMoney(monthlyCost, currency) + ' / month · ' + annualHours.toLocaleString() + ' hrs / year';
+
+      resSave25.textContent = fmtMoney(monthlyCost * 0.25, currency) + ' / mo';
+      resPayback25.textContent = fmtPayback(diagCost, weeklyCost * 0.25);
+
+      resSave50.textContent = fmtMoney(monthlyCost * 0.5, currency) + ' / mo';
+      resPayback50.textContent = fmtPayback(diagCost, weeklyCost * 0.5);
+    }
+
+    inHours.addEventListener('input', update);
+    inPeople.addEventListener('input', update);
+    inRate.addEventListener('input', update);
+    update();
+  }
+
+  function boot() {
+    document.querySelectorAll('[data-stewards-ledger]').forEach(initCalculator);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+  document.addEventListener('shopify:section:load', boot);
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Steward's Ledger",
+  "tag": "div",
+  "class": "stewards-ledger-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "The Steward's Ledger · Count the Cost"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What is one broken workflow actually costing you?"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Enter your own numbers below to estimate the monthly and annual CAD cost of a single manual bottleneck—and how quickly a focused review pays back."
+    },
+    {
+      "type": "product",
+      "id": "diagnostic_product",
+      "label": "Diagnostic product (pulls live price & URL)"
+    },
+    {
+      "type": "text",
+      "id": "fallback_product_title",
+      "label": "Fallback offer title",
+      "default": "One-Workflow Diagnostic: CA$250 Business Process Review"
+    },
+    {
+      "type": "number",
+      "id": "fallback_price_cad",
+      "label": "Fallback price (CAD)",
+      "default": 250
+    },
+    {
+      "type": "url",
+      "id": "fallback_product_url",
+      "label": "Fallback offer URL"
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_label",
+      "label": "Primary button label",
+      "default": "View One-Workflow Diagnostic"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary button label",
+      "default": "See all business services"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_url",
+      "label": "Secondary button URL"
+    },
+    {
+      "type": "range",
+      "id": "default_hours",
+      "label": "Default hours lost / person / week",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "default_people",
+      "label": "Default team size",
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "default_rate",
+      "label": "Default hourly rate (CAD)",
+      "min": 25,
+      "max": 200,
+      "step": 5,
+      "default": 55
+    },
+    {
+      "type": "textarea",
+      "id": "disclaimer_text",
+      "label": "Honest-scope disclosure",
+      "default": "These figures are plain arithmetic from the numbers you enter (hours x people x hourly rate x 52 weeks). They are planning estimates, not guaranteed savings. The One-Workflow Diagnostic delivers a current-state process map, up to 3 prioritized recommendations, 2 automation candidates, and a small test/handoff plan—not a full CRM build."
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#1d4ed8"
+    },
+    {
+      "type": "color",
+      "id": "surface_color",
+      "label": "Background color",
+      "default": "#f8fafc"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#0f172a"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Steward's Ledger Calculator"
+    }
+  ]
+}
+{% endschema %}

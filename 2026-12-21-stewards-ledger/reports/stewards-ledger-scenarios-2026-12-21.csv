@@ -1,0 +1,9 @@
+scenario,hours_per_person_week,team_size,hourly_rate_cad,annual_hours,monthly_cost_cad,annual_cost_cad,monthly_savings_25pct_cad,payback_days_25pct,monthly_savings_50pct_cad,payback_days_50pct
+Solo founder chasing quotes,2.0,1,65,104,563.33,6760.0,140.83,54,281.66,27
+Small shop manual order re-entry,3.0,2,45,312,1169.99,14040.0,292.5,26,585.0,13
+Service team intake & follow-up,4.0,3,55,624,2859.98,34320.0,714.99,11,1429.99,6
+Contractor estimating & invoicing,5.0,2,75,520,3249.98,39000.0,812.49,10,1624.99,5
+Agency client onboarding handoff,3.5,4,85,728,5156.63,61880.0,1289.16,6,2578.31,3
+Operations manager weekly reporting,6.0,2,65,624,3379.97,40560.0,844.99,9,1689.99,5
+Multi-rep CRM hygiene & triage,4.0,5,50,1040,4333.3,52000.0,1083.33,7,2166.65,4
+Owner-operator scheduling & billing,2.5,1,95,130,1029.16,12350.0,257.29,30,514.58,15

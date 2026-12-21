@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Steward's Ledger — Standalone Preview (2026-12-21)</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #e2e8f0; color: #0f172a; }
+    .banner { background: #0f172a; color: #f8fafc; padding: 0.75rem 1.25rem; font-size: 0.85rem; text-align: center; }
+    .sl-calc { background: #f8fafc; color: #0f172a; padding: 3rem 1.25rem; }
+    .sl-calc__inner { max-width: 1080px; margin: 0 auto; }
+    .sl-calc__header { max-width: 680px; margin-bottom: 2rem; }
+    .sl-calc__eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1d4ed8; margin: 0 0 0.5rem; }
+    .sl-calc__heading { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.2; margin: 0 0 0.75rem; }
+    .sl-calc__sub { font-size: 1rem; line-height: 1.6; opacity: 0.85; margin: 0; }
+    .sl-calc__grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem; }
+    @media (min-width: 820px) { .sl-calc__grid { grid-template-columns: 1fr 1.1fr; align-items: start; } }
+    .sl-calc__controls, .sl-calc__results { background: #fff; border: 1px solid rgba(15,23,42,0.1); border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    .sl-field + .sl-field { margin-top: 1.5rem; }
+    .sl-field__row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.5rem; }
+    .sl-field__label { font-weight: 600; font-size: 0.95rem; }
+    .sl-field__val { font-weight: 700; color: #1d4ed8; font-variant-numeric: tabular-nums; }
+    .sl-range { width: 100%; accent-color: #1d4ed8; cursor: pointer; }
+    .sl-field__hint { font-size: 0.82rem; opacity: 0.72; margin: 0.4rem 0 0; line-height: 1.45; }
+    .sl-metric--primary { padding-bottom: 1.25rem; border-bottom: 1px solid rgba(15,23,42,0.1); margin-bottom: 1.25rem; }
+    .sl-metric__label { display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.72; }
+    .sl-metric__value { display: block; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; margin: 0.35rem 0; font-variant-numeric: tabular-nums; }
+    .sl-metric__meta { font-size: 0.9rem; opacity: 0.8; font-variant-numeric: tabular-nums; }
+    .sl-scenarios { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 1.25rem; }
+    .sl-card { background: #f8fafc; border: 1px solid rgba(15,23,42,0.08); border-radius: 10px; padding: 0.95rem 1rem; }
+    .sl-card__badge { display: block; font-size: 0.75rem; font-weight: 600; opacity: 0.78; }
+    .sl-card__num { display: block; font-size: 1.25rem; margin: 0.25rem 0; font-variant-numeric: tabular-nums; color: #1d4ed8; }
+    .sl-card__sub { display: block; font-size: 0.8rem; opacity: 0.8; }
+    .sl-cta { border-top: 1px solid rgba(15,23,42,0.1); padding-top: 1.25rem; }
+    .sl-cta__offer { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.85rem; }
+    .sl-cta__title { font-weight: 600; font-size: 0.95rem; }
+    .sl-cta__price { font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+    .sl-cta__actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .sl-btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 0.7rem 1.15rem; border-radius: 8px; }
+    .sl-btn--primary { background: #1d4ed8; color: #fff; }
+    .sl-btn--ghost { border: 1px solid rgba(15,23,42,0.22); color: #0f172a; }
+    .sl-disclosure { margin-top: 1rem; font-size: 0.82rem; opacity: 0.82; }
+    .sl-disclosure__summary { cursor: pointer; font-weight: 600; }
+    .sl-disclosure__body { margin: 0.5rem 0 0; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="banner">Standalone Draft Preview · The Steward's Ledger (2026-12-21) · Not yet installed on justicedynamics.ca</div>
+  <section class="sl-calc" data-stewards-ledger data-diagnostic-price="250.00" data-currency="CAD">
+    <div class="sl-calc__inner">
+      <header class="sl-calc__header">
+        <p class="sl-calc__eyebrow">The Steward's Ledger · Count the Cost</p>
+        <h2 class="sl-calc__heading">What is one broken workflow actually costing you?</h2>
+        <p class="sl-calc__sub">Enter your own numbers below to estimate the monthly and annual CAD cost of a single manual bottleneck—and how quickly a focused review pays back.</p>
+      </header>
+      <div class="sl-calc__grid">
+        <div class="sl-calc__controls">
+          <div class="sl-field">
+            <div class="sl-field__row">
+              <label class="sl-field__label" for="h">Hours lost per person, per week</label>
+              <output class="sl-field__val" for="h" data-out-hours>3 hrs/wk</output>
+            </div>
+            <input id="h" class="sl-range" type="range" min="1" max="20" step="0.5" value="3" data-input-hours>
+            <p class="sl-field__hint">Manual copy-pasting, chasing quotes, re-keying orders, or hunting for files in one workflow.</p>
+          </div>
+          <div class="sl-field">
+            <div class="sl-field__row">
+              <label class="sl-field__label" for="p">Team members touched by this workflow</label>
+              <output class="sl-field__val" for="p" data-out-people>2 people</output>
+            </div>
+            <input id="p" class="sl-range" type="range" min="1" max="15" step="1" value="2" data-input-people>
+            <p class="sl-field__hint">Include anyone who hands off, reviews, or fixes mistakes in the bottleneck.</p>
+          </div>
+          <div class="sl-field">
+            <div class="sl-field__row">
+              <label class="sl-field__label" for="r">Loaded hourly cost (CAD)</label>
+              <output class="sl-field__val" for="r" data-out-rate>CA$55/hr</output>
+            </div>
+            <input id="r" class="sl-range" type="range" min="25" max="200" step="5" value="55" data-input-rate>
+            <p class="sl-field__hint">Use your team's blended hourly rate or your own billable time.</p>
+          </div>
+        </div>
+        <div class="sl-calc__results" aria-live="polite" aria-atomic="true">
+          <div class="sl-metric sl-metric--primary">
+            <span class="sl-metric__label">Estimated annual bottleneck cost</span>
+            <strong class="sl-metric__value" data-res-annual>CA$0</strong>
+            <span class="sl-metric__meta" data-res-monthly>CA$0 / month · 0 hrs / year</span>
+          </div>
+          <div class="sl-scenarios">
+            <div class="sl-card">
+              <span class="sl-card__badge">Conservative (25% recovered)</span>
+              <strong class="sl-card__num" data-res-save-25>CA$0 / mo</strong>
+              <span class="sl-card__sub" data-res-payback-25>Payback on diagnostic: —</span>
+            </div>
+            <div class="sl-card">
+              <span class="sl-card__badge">Realistic (50% recovered)</span>
+              <strong class="sl-card__num" data-res-save-50>CA$0 / mo</strong>
+              <span class="sl-card__sub" data-res-payback-50>Payback on diagnostic: —</span>
+            </div>
+          </div>
+          <div class="sl-cta">
+            <div class="sl-cta__offer">
+              <span class="sl-cta__title">One-Workflow Diagnostic: CA$250 Business Process Review</span>
+              <span class="sl-cta__price">CA$250</span>
+            </div>
+            <div class="sl-cta__actions">
+              <a class="sl-btn sl-btn--primary" href="https://justicedynamics.ca/products/justice-dynamics-workflow-diagnostic-one-workflow">View One-Workflow Diagnostic</a>
+              <a class="sl-btn sl-btn--ghost" href="https://justicedynamics.ca/pages/services">See all business services</a>
+            </div>
+          </div>
+          <details class="sl-disclosure">
+            <summary class="sl-disclosure__summary">How this estimate works (truth without illusion)</summary>
+            <p class="sl-disclosure__body">These figures are plain arithmetic from the numbers you enter (hours x people x hourly rate x 52 weeks). They are planning estimates, not guaranteed savings. The One-Workflow Diagnostic delivers a current-state process map, up to 3 prioritized recommendations, 2 automation candidates, and a small test/handoff plan—not a full CRM build.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var root = document.querySelector('[data-stewards-ledger]');
+      var diagCost = parseFloat(root.dataset.diagnosticPrice) || 250;
+      var fmt = function (n) { return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(n); };
+      var pb = function (c, w) {
+        var d = Math.max(1, Math.ceil((c / w) * 7));
+        return d <= 14 ? 'Est. payback: ~' + d + ' days' : 'Est. payback: ~' + (Math.round((d / 7) * 10) / 10) + ' weeks';
+      };
+      var inH = root.querySelector('[data-input-hours]');
+      var inP = root.querySelector('[data-input-people]');
+      var inR = root.querySelector('[data-input-rate]');
+      function upd() {
+        var h = parseFloat(inH.value), p = parseInt(inP.value, 10), r = parseFloat(inR.value);
+        var wkH = h * p, wkC = wkH * r, moC = wkC * 4.3333, yrC = wkC * 52;
+        root.querySelector('[data-out-hours]').textContent = h + (h === 1 ? ' hr/wk' : ' hrs/wk');
+        root.querySelector('[data-out-people]').textContent = p + (p === 1 ? ' person' : ' people');
+        root.querySelector('[data-out-rate]').textContent = fmt(r) + '/hr';
+        root.querySelector('[data-res-annual]').textContent = fmt(yrC);
+        root.querySelector('[data-res-monthly]').textContent = fmt(moC) + ' / month · ' + Math.round(wkH * 52).toLocaleString() + ' hrs / year';
+        root.querySelector('[data-res-save-25]').textContent = fmt(moC * 0.25) + ' / mo';
+        root.querySelector('[data-res-payback-25]').textContent = pb(diagCost, wkC * 0.25);
+        root.querySelector('[data-res-save-50]').textContent = fmt(moC * 0.5) + ' / mo';
+        root.querySelector('[data-res-payback-50]').textContent = pb(diagCost, wkC * 0.5);
+      }
+      inH.addEventListener('input', upd); inP.addEventListener('input', upd); inR.addEventListener('input', upd);
+      upd();
+    })();
+  </script>
+</body>
+</html>

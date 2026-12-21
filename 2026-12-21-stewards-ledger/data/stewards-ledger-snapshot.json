@@ -1,0 +1,634 @@
+{
+  "captured_at": "2026-12-21T15:18:00Z",
+  "store": {
+    "name": "Justice Dynamics",
+    "myshopifyDomain": "uma1df-10.myshopify.com",
+    "primaryDomain": {
+      "url": "https://justicedynamics.ca",
+      "host": "justicedynamics.ca"
+    },
+    "currencyCode": "CAD",
+    "ianaTimezone": "America/Toronto",
+    "plan": {
+      "publicDisplayName": "Basic"
+    }
+  },
+  "diagnostic_product": {
+    "id": "gid://shopify/Product/15409940824119",
+    "title": "One-Workflow Diagnostic: CA$250 Business Process Review",
+    "handle": "justice-dynamics-workflow-diagnostic-one-workflow",
+    "status": "ACTIVE",
+    "productType": "Business Workflow Audit",
+    "vendor": "Justice Dynamics",
+    "tags": [
+      "Automation",
+      "Justice Dynamics",
+      "Service",
+      "Workflow Diagnostic"
+    ],
+    "descriptionHtml": "<h2>Justice Dynamics Workflow Diagnostic</h2><p><strong>Information and support preview:</strong> this is a description of a human-delivered, one-workflow business process review. Any ordering takes place on the separate commercial storefront, not JusticeDynamics.ca.</p><p>Review one specific workflow using authorized information, receive a current-state process map, up to three prioritized recommendations, two automation candidates and a small test/handoff plan. Implementation, ongoing management, outreach and guaranteed outcomes are not included.</p><p>Delivery timing, language, geographic availability and scope are confirmed through the commercial offer or contact channel before work begins. Do not send passwords, payment details or sensitive staff/customer data in an enquiry.</p><p><a href=\"https://justice-dynamics.com/products/justice-dynamics-workflow-diagnostic-one-workflow\">View the commercial CA$250 offer details</a> · <a href=\"/pages/workflow-studio\">Prepare a free workflow brief</a> · <a href=\"/pages/intake-follow-up\">Use the free quote-follow-up tracker</a>.</p>",
+    "seo": {
+      "title": "Quote Follow-Up & Workflow Diagnostic | CA$250 | Justice Dynamics",
+      "description": "Where do quotes get stuck? CA$250 human-delivered assessment: process map, up to 3 priorities, 2 automation candidates and a test plan. No CRM build."
+    },
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "250.0",
+        "currencyCode": "CAD"
+      },
+      "maxVariantPrice": {
+        "amount": "250.0",
+        "currencyCode": "CAD"
+      }
+    },
+    "variants": {
+      "edges": [
+        {
+          "node": {
+            "id": "gid://shopify/ProductVariant/67637393031223",
+            "title": "One Workflow Review",
+            "sku": "JD-WD-ONE-250",
+            "price": "250.00",
+            "inventoryItem": {
+              "requiresShipping": false
+            }
+          }
+        }
+      ]
+    },
+    "metafields": {
+      "edges": [
+        {
+          "node": {
+            "namespace": "global",
+            "key": "description_tag",
+            "value": "Where do quotes get stuck? CA$250 human-delivered assessment: process map, up to 3 priorities, 2 automation candidates and a test plan. No CRM build.",
+            "type": "string"
+          }
+        },
+        {
+          "node": {
+            "namespace": "global",
+            "key": "title_tag",
+            "value": "Quote Follow-Up & Workflow Diagnostic | CA$250 | Justice Dynamics",
+            "type": "string"
+          }
+        }
+      ]
+    }
+  },
+  "clarity_product": {
+    "id": "gid://shopify/Product/15427561685047",
+    "title": "Website Clarity Snapshot: CA$49 Homepage Review",
+    "handle": "justice-dynamics-website-clarity-snapshot",
+    "status": "DRAFT",
+    "productType": "Remote Professional Service",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "49.0",
+        "currencyCode": "CAD"
+      }
+    }
+  },
+  "active_products": [
+    {
+      "id": "gid://shopify/Product/15405271679031",
+      "title": "Justice Dynamics AI Command Pack v2.1",
+      "handle": "justice-dynamics-ai-command-pack",
+      "status": "ACTIVE",
+      "productType": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "priceRangeV2": {
+        "minVariantPrice": {
+          "amount": "79.0",
+          "currencyCode": "CAD"
+        }
+      },
+      "variants": {
+        "edges": [
+          {
+            "node": {
+              "id": "gid://shopify/ProductVariant/67609941442615",
+              "sku": null,
+              "price": "79.00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gid://shopify/Product/15405271744567",
+      "title": "Justice Dynamics Fiction-to-Fact Workbook v2.1",
+      "handle": "justice-dynamics-fiction-to-fact-workbook",
+      "status": "ACTIVE",
+      "productType": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "priceRangeV2": {
+        "minVariantPrice": {
+          "amount": "39.0",
+          "currencyCode": "CAD"
+        }
+      },
+      "variants": {
+        "edges": [
+          {
+            "node": {
+              "id": "gid://shopify/ProductVariant/67609941540919",
+              "sku": null,
+              "price": "39.00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gid://shopify/Product/15405271875639",
+      "title": "Justice Dynamics Project Launch Kit — Workbook Edition v2.0.1",
+      "handle": "justice-dynamics-project-launch-kit",
+      "status": "ACTIVE",
+      "productType": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "priceRangeV2": {
+        "minVariantPrice": {
+          "amount": "49.0",
+          "currencyCode": "CAD"
+        }
+      },
+      "variants": {
+        "edges": [
+          {
+            "node": {
+              "id": "gid://shopify/ProductVariant/67609941671991",
+              "sku": "JD-PLK-13",
+              "price": "49.00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gid://shopify/Product/15405272072247",
+      "title": "Justice Origins Creator Add-On v2.2",
+      "handle": "justice-origins-creator-add-on",
+      "status": "ACTIVE",
+      "productType": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "priceRangeV2": {
+        "minVariantPrice": {
+          "amount": "59.0",
+          "currencyCode": "CAD"
+        }
+      },
+      "variants": {
+        "edges": [
+          {
+            "node": {
+              "id": "gid://shopify/ProductVariant/67609941966903",
+              "sku": null,
+              "price": "59.00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gid://shopify/Product/15405272236087",
+      "title": "Justice Dynamics Future Engine v1.2 — Local Research Prototype",
+      "handle": "justice-dynamics-future-engine-v1",
+      "status": "ACTIVE",
+      "productType": "Digital Product",
+      "vendor": "Justice Dynamics",
+      "priceRangeV2": {
+        "minVariantPrice": {
+          "amount": "99.0",
+          "currencyCode": "CAD"
+        }
+      },
+      "variants": {
+        "edges": [
+          {
+            "node": {
+              "id": "gid://shopify/ProductVariant/67609942229047",
+              "sku": null,
+              "price": "99.00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gid://shopify/Product/15409940824119",
+      "title": "One-Workflow Diagnostic: CA$250 Business Process Review",
+      "handle": "justice-dynamics-workflow-diagnostic-one-workflow",
+      "status": "ACTIVE",
+      "productType": "Business Workflow Audit",
+      "vendor": "Justice Dynamics",
+      "priceRangeV2": {
+        "minVariantPrice": {
+          "amount": "250.0",
+          "currencyCode": "CAD"
+        }
+      },
+      "variants": {
+        "edges": [
+          {
+            "node": {
+              "id": "gid://shopify/ProductVariant/67637393031223",
+              "sku": "JD-WD-ONE-250",
+              "price": "250.00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gid://shopify/Product/15488596967479",
+      "title": "Global Currency Intake Portal - Daily Build Dec 21 Access Kit",
+      "handle": "global-currency-intake-portal-daily-build-dec-21-access-kit",
+      "status": "ACTIVE",
+      "productType": "",
+      "vendor": "Justice Dynamics",
+      "priceRangeV2": {
+        "minVariantPrice": {
+          "amount": "497.0",
+          "currencyCode": "CAD"
+        }
+      },
+      "variants": {
+        "edges": [
+          {
+            "node": {
+              "id": "gid://shopify/ProductVariant/68033662058551",
+              "sku": null,
+              "price": "497.00"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "product_metafield_definitions": [
+    {
+      "id": "gid://shopify/MetafieldDefinition/417141063735",
+      "name": "Compatible software platform",
+      "namespace": "shopify",
+      "key": "compatible-software-platform",
+      "type": {
+        "name": "list.metaobject_reference"
+      }
+    },
+    {
+      "id": "gid://shopify/MetafieldDefinition/417141096503",
+      "name": "File format type",
+      "namespace": "shopify",
+      "key": "file-format-type",
+      "type": {
+        "name": "list.metaobject_reference"
+      }
+    },
+    {
+      "id": "gid://shopify/MetafieldDefinition/417141129271",
+      "name": "Software features",
+      "namespace": "shopify",
+      "key": "software-features",
+      "type": {
+        "name": "list.metaobject_reference"
+      }
+    },
+    {
+      "id": "gid://shopify/MetafieldDefinition/417141162039",
+      "name": "Template type",
+      "namespace": "shopify",
+      "key": "template-type",
+      "type": {
+        "name": "list.metaobject_reference"
+      }
+    }
+  ],
+  "themes": [
+    {
+      "id": "gid://shopify/OnlineStoreTheme/160739360823",
+      "name": "Horizon",
+      "role": "UNPUBLISHED",
+      "updatedAt": "2026-10-27T16:43:42Z"
+    },
+    {
+      "id": "gid://shopify/OnlineStoreTheme/160875380791",
+      "name": "Justice Dynamics — Gold Blue Command",
+      "role": "UNPUBLISHED",
+      "updatedAt": "2026-11-02T15:56:19Z"
+    },
+    {
+      "id": "gid://shopify/OnlineStoreTheme/160879509559",
+      "name": "Justice Dynamics — VISION Red Black 717",
+      "role": "UNPUBLISHED",
+      "updatedAt": "2026-10-11T01:12:35Z"
+    },
+    {
+      "id": "gid://shopify/OnlineStoreTheme/161079787575",
+      "name": "Nutrafarms — brand launch review",
+      "role": "UNPUBLISHED",
+      "updatedAt": "2026-10-27T17:48:16Z"
+    },
+    {
+      "id": "gid://shopify/OnlineStoreTheme/161179336759",
+      "name": "Justice Dynamics | Blue Annex Preview 2026-11-01",
+      "role": "MAIN",
+      "updatedAt": "2026-12-16T17:13:06Z"
+    },
+    {
+      "id": "gid://shopify/OnlineStoreTheme/161199751223",
+      "name": "JD VISION | Live Link Repair | Nov 02",
+      "role": "UNPUBLISHED",
+      "updatedAt": "2026-11-02T19:57:20Z"
+    },
+    {
+      "id": "gid://shopify/OnlineStoreTheme/161209319479",
+      "name": "JD Launch Repair Review | 2026-11-03",
+      "role": "UNPUBLISHED",
+      "updatedAt": "2026-11-03T07:44:52Z"
+    },
+    {
+      "id": "gid://shopify/OnlineStoreTheme/161211744311",
+      "name": "JD 16K Holographic Upgrade | Nov 04",
+      "role": "UNPUBLISHED",
+      "updatedAt": "2026-11-05T01:31:50Z"
+    },
+    {
+      "id": "gid://shopify/OnlineStoreTheme/161225965623",
+      "name": "JD Grey Guild Atlas — 2026-11-03 preview",
+      "role": "UNPUBLISHED",
+      "updatedAt": "2026-11-04T03:43:28Z"
+    },
+    {
+      "id": "gid://shopify/OnlineStoreTheme/161236680759",
+      "name": "JD Harvest + Achievements | Review Nov04",
+      "role": "UNPUBLISHED",
+      "updatedAt": "2026-11-04T18:16:37Z"
+    }
+  ],
+  "menus_checked": [
+    {
+      "id": "gid://shopify/Menu/256026771511",
+      "title": "Justice Dynamics",
+      "handle": "main-menu",
+      "items": [
+        {
+          "title": "Get the CA$49 Clarity Snapshot",
+          "url": "/products/justice-dynamics-website-clarity-snapshot"
+        },
+        {
+          "title": "CA$250 Workflow Diagnostic",
+          "url": "/products/justice-dynamics-workflow-diagnostic-one-workflow"
+        },
+        {
+          "title": "Services",
+          "url": "/pages/services"
+        },
+        {
+          "title": "Forge · All Apps",
+          "url": "/pages/forge"
+        },
+        {
+          "title": "Free training",
+          "url": "/pages/just-training"
+        },
+        {
+          "title": "JUSTICE UNIVERSE",
+          "url": "/pages/justice-universe"
+        },
+        {
+          "title": "Explore",
+          "url": "/pages/explore"
+        },
+        {
+          "title": "Project Atlas",
+          "url": "/pages/project-atlas"
+        },
+        {
+          "title": "Contact",
+          "url": "/pages/contact"
+        },
+        {
+          "title": "Nutrafarms",
+          "url": "/pages/nutrafarms"
+        },
+        {
+          "title": "Sawing Dutchman",
+          "url": "/pages/sawing-dutchman"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Menu/256026804279",
+      "title": "Justice Dynamics Footer",
+      "handle": "footer",
+      "items": [
+        {
+          "title": "CA$49 Website Review",
+          "url": "/products/justice-dynamics-website-clarity-snapshot"
+        },
+        {
+          "title": "CA$250 Workflow Diagnostic",
+          "url": "/products/justice-dynamics-workflow-diagnostic-one-workflow"
+        },
+        {
+          "title": "About Justice Dynamics",
+          "url": "/pages/about-justice-dynamics"
+        },
+        {
+          "title": "Services",
+          "url": "/pages/services"
+        },
+        {
+          "title": "Shop & Build · From CA$49",
+          "url": "/pages/solutions"
+        },
+        {
+          "title": "Global Project Desk",
+          "url": "/pages/global"
+        },
+        {
+          "title": "Justice Forge",
+          "url": "/pages/forge"
+        },
+        {
+          "title": "How It Works",
+          "url": "/pages/how-it-works"
+        },
+        {
+          "title": "Contact",
+          "url": "/pages/contact"
+        },
+        {
+          "title": "Nutrafarms Virtual Tour",
+          "url": "/pages/nutrafarms"
+        },
+        {
+          "title": "Join Justice Dynamics",
+          "url": "/pages/join"
+        },
+        {
+          "title": "Privacy Policy",
+          "url": "/policies/privacy-policy"
+        },
+        {
+          "title": "Your Privacy Choices",
+          "url": "/pages/data-sharing-opt-out"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Menu/256026837047",
+      "title": "Customer account main menu",
+      "handle": "customer-account-main-menu",
+      "items": [
+        {
+          "title": "Orders",
+          "url": "https://account.justicedynamics.ca/orders"
+        },
+        {
+          "title": "Profile",
+          "url": "https://account.justicedynamics.ca/profile"
+        },
+        {
+          "title": "Community",
+          "url": "https://justicedynamics.ca/pages/community"
+        },
+        {
+          "title": "Free resources & Passport",
+          "url": "https://justicedynamics.ca/pages/community-passport"
+        },
+        {
+          "title": "Project Studio",
+          "url": "https://justicedynamics.ca/pages/project-studio"
+        },
+        {
+          "title": "NutraFarms Ontario",
+          "url": "/pages/nutrafarms"
+        },
+        {
+          "title": "Sawing Dutchman",
+          "url": "/pages/sawing-dutchman"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Menu/256702152759",
+      "title": "Justice Annex | Preview Navigation",
+      "handle": "justice-annex-blue-preview",
+      "items": [
+        {
+          "title": "Home",
+          "url": "/"
+        },
+        {
+          "title": "Products",
+          "url": "/collections/all"
+        },
+        {
+          "title": "Services",
+          "url": "/pages/services"
+        },
+        {
+          "title": "Training",
+          "url": "https://justicedynamics.ca/#jd-blue-training"
+        },
+        {
+          "title": "Games",
+          "url": "https://justicedynamics.ca/#jd-blue-worlds"
+        },
+        {
+          "title": "Research",
+          "url": "https://justicedynamics.ca/#jd-blue-research"
+        },
+        {
+          "title": "About",
+          "url": "/pages/about-justice-dynamics"
+        },
+        {
+          "title": "Contact",
+          "url": "/pages/contact"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Menu/256705036343",
+      "title": "JD Blue Annex | Launch Navigation",
+      "handle": "jd-blue-annex-launch-navigation",
+      "items": [
+        {
+          "title": "HOME",
+          "url": "/"
+        },
+        {
+          "title": "NUTRAFARMS",
+          "url": "/pages/nutrafarms"
+        },
+        {
+          "title": "SERVICES",
+          "url": "/pages/services"
+        },
+        {
+          "title": "TRAINING",
+          "url": "/pages/just-training"
+        },
+        {
+          "title": "BOOKS",
+          "url": "/pages/justice-scale-of-the-soul"
+        },
+        {
+          "title": "JOBS",
+          "url": "/pages/jobs"
+        },
+        {
+          "title": "APPLY",
+          "url": "/pages/powered-by-justice-dynamics"
+        },
+        {
+          "title": "CONTACT",
+          "url": "/pages/contact"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Menu/256714080311",
+      "title": "Justice Dynamics | Launch Navigation",
+      "handle": "jd-holographic-universe-navigation",
+      "items": [
+        {
+          "title": "Border Glow",
+          "url": "/pages/border-glow"
+        },
+        {
+          "title": "SkippySale",
+          "url": "/pages/skippysale"
+        },
+        {
+          "title": "Services",
+          "url": "/pages/services"
+        },
+        {
+          "title": "Shop & build",
+          "url": "/pages/solutions"
+        },
+        {
+          "title": "Free tools",
+          "url": "/pages/forge"
+        },
+        {
+          "title": "Games",
+          "url": "/pages/justice-universe"
+        },
+        {
+          "title": "Explore",
+          "url": "/pages/explore"
+        },
+        {
+          "title": "Contact",
+          "url": "/pages/contact"
+        }
+      ]
+    }
+  ]
+}
